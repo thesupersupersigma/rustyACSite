@@ -36,6 +36,8 @@ const ALLOWED_FILES = new Set([
   'index.html', 'app.js', 'style.css', 'servers.json', 'LICENSE-GPL', 'LICENSING.md',
   // rustyAC v0.37.1+: AC's launcher in the page (sw.js must sit in /play/app/ itself)
   'launcher.js', 'theme_glue.js', 'sw.js',
+  // rustyAC v0.41.0+: AC's sound through FMOD (FMOD itself comes from the preview pack, never the zip)
+  'sound.js',
 ]);
 const ALLOWED_IN_PKG = /^pkg\/[A-Za-z0-9][A-Za-z0-9._-]*$/;
 // rustyAC v0.37.2+: Selawik, the fallback for the launcher theme's Segoe UI (SIL OFL)
