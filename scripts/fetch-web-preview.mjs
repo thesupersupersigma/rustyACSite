@@ -10,7 +10,7 @@
 //   2. downloads the newest rustyAC-vX.Y.Z-web.zip and its .sha256, and compares the hash
 //   3. reads the zip's file list: anything other than what rustyAC's docs/release.md names
 //      (index.html, app.js, style.css, servers.json, launcher.js, theme_glue.js, sw.js, pkg/..., fonts/...,
-//      LICENSE-GPL, LICENSING.md) stops it
+//      LICENSE-GPL, LICENSING.md, sound.js, THIRD_PARTY_NOTICES.txt) stops it
 //   4. unpacks it into public/play/app/ and writes public/play/app/VERSION
 //
 // It never fails the build. When a step goes wrong the copy from the last run stays; with no copy at
@@ -38,6 +38,8 @@ const ALLOWED_FILES = new Set([
   'launcher.js', 'theme_glue.js', 'sw.js',
   // rustyAC v0.41.0+: AC's sound through FMOD (FMOD itself comes from the preview pack, never the zip)
   'sound.js',
+  // rustyAC v1.0.0+: every third-party crate's license and copyright notice
+  'THIRD_PARTY_NOTICES.txt',
 ]);
 const ALLOWED_IN_PKG = /^pkg\/[A-Za-z0-9][A-Za-z0-9._-]*$/;
 // rustyAC v0.37.2+: Selawik, the fallback for the launcher theme's Segoe UI (SIL OFL)
