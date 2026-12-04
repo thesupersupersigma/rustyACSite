@@ -42,7 +42,7 @@ export interface Releases {
 }
 
 const REPO = 'https://github.com/thesupersupersigma/rustyAC';
-const API = 'https://api.github.com/repos/thesupersupersigma/rustyAC/releases?per_page=30';
+const API = 'https://api.github.com/repos/thesupersupersigma/rustyAC/releases?per_page=100'; // shortcut: one page (GitHub's maximum, 100 releases), follow the Link header past that
 const CACHE = path.join('node_modules', '.cache', 'rustyacsite', 'releases.json');
 const CACHE_MAX_AGE_MS = 15 * 60 * 1000;
 

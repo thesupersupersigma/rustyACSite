@@ -26,7 +26,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const APP = path.join(root, 'public', 'play', 'app');
 const CACHE = path.join(root, 'node_modules', '.cache', 'rustyacsite', 'releases.json');
 const REPO = 'https://github.com/thesupersupersigma/rustyAC';
-const API = 'https://api.github.com/repos/thesupersupersigma/rustyAC/releases?per_page=30';
+const API = 'https://api.github.com/repos/thesupersupersigma/rustyAC/releases?per_page=100'; // shortcut: one page (GitHub's maximum, 100 releases), follow the Link header past that
 /** The preview is about 1.6 MB; anything far beyond that is not it. */
 const MAX_ZIP_BYTES = 64 * 1024 * 1024;
 const MAX_UNPACKED_BYTES = 256 * 1024 * 1024;
