@@ -93,11 +93,11 @@ export const FAQ: FaqGroup[] = [
         text: 'A mod car or track that plain Assetto Corsa can load works in rustyAC too. Mod cars that need CSP only for its extended data load with --csp; those that need CSP’s own suspension, or whose files are encrypted for CSP, do not yet. Since v1.1.6 you can add cars and tracks from a folder or a zip, in the launcher and in the browser.',
       },
       {
-        // docs/platform_differences.md; docs/releases/v1.1.6.md ("Linux: coming"); docs/platforms.md
+        // docs/releases/v1.1.7.md ("Linux", Known gaps); docs/platform_differences.md; docs/platforms.md
         id: 'mac-linux',
         question: 'Does it run on Mac or Linux?',
-        html: `<p>Today: Windows 10 or 11 (64-bit), and ${a('/play', 'the browser')} (Chrome or Edge on a computer). <strong>Linux is coming</strong>: it runs on a real Linux PC, and the first release waits for a tester’s results. macOS is planned after Linux. What differs between them is listed in ${a(`${LINKS.github}/blob/master/docs/platform_differences.md`, 'platform_differences.md')}. Every build needs your own Assetto Corsa files.</p>`,
-        text: 'Today: Windows 10 or 11 (64-bit), and the browser (Chrome or Edge on a computer). Linux is coming: it runs on a real Linux PC, and the first release waits for a tester’s results. macOS is planned after Linux. What differs between them is listed in docs/platform_differences.md on GitHub. Every build needs your own Assetto Corsa files.',
+        html: `<p>Windows 10 or 11 (64-bit), <strong>Linux since v1.1.7</strong>, and ${a('/play', 'the browser')} (Chrome or Edge on a computer). The Linux build is native: it needs a 64-bit PC with glibc 2.35 or newer (Ubuntu 22.04, Debian 12, Mint 21, Fedora 36 and up), and your own Assetto Corsa files, which it finds by itself in a Steam install under Proton. It has no post-processing, Python apps, VR or CSP yet. ${a('/download#linux', 'How to run it')}. macOS is planned. What differs between them is listed in ${a(`${LINKS.github}/blob/master/docs/platform_differences.md`, 'platform_differences.md')}.</p>`,
+        text: 'Windows 10 or 11 (64-bit), Linux since v1.1.7, and the browser (Chrome or Edge on a computer). The Linux build is native: it needs a 64-bit PC with glibc 2.35 or newer (Ubuntu 22.04, Debian 12, Mint 21, Fedora 36 and up), and your own Assetto Corsa files, which it finds by itself in a Steam install under Proton. It has no post-processing, Python apps, VR or CSP yet. macOS is planned. What differs between them is listed in docs/platform_differences.md on GitHub.',
       },
       {
         // docs/platform_differences.md (the Browser column); docs/releases/v1.0.0.md ("Known gaps", Browser); v1.1.6.md

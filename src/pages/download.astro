@@ -12,11 +12,12 @@ const { latest, all } = await getReleases();
 const ogImage = await shareImage(heroBurnout, 'The Ferrari F2004 doing a burnout at Spa, drawn by rustyAC.');
 
 const description =
-  'Download rustyAC for Windows: one zip, nothing to install. You need your own copy of Assetto Corsa. What you need, the first run, the keys and the options.';
+  'Download rustyAC for Windows or Linux: nothing to install. You need your own copy of Assetto Corsa. What you need, the first run, the keys and the options.';
 
 const TOC = [
   { id: 'need', label: 'What you need' },
   { id: 'first-run', label: 'First run' },
+  { id: 'linux', label: 'On Linux' },
   { id: 'keys', label: 'Keys and gamepad' },
   { id: 'options', label: 'Common options' },
   { id: 'limits', label: 'Honest limits' },
@@ -64,7 +65,8 @@ const PAD: [string, string][] = [
 ];
 
 // HOW_TO_RUN.txt section 2 "Commands" and the program's own --help (crates/rustyac-game/src/cli.rs at
-// the tag v0.23.0). Only options that exist in the released build.
+// the tag v0.23.0; the force-feedback and clutch rows: docs/releases/v1.1.7.md). Only options that exist in
+// the released build.
 const OPTIONS: [string, string][] = [
   ['--track <name>', 'Drive on a track: its folder name, its name in the menu, or a part of either (--track laguna). Without it you get an endless flat road.'],
   ['--layout <name>', 'Which layout of a track that has several (--track ks_nurburgring --layout layout_sprint_a).'],
@@ -79,7 +81,8 @@ const OPTIONS: [string, string][] = [
   ['--no-race-ini', 'Ignore your last session: 26 \u00b0C air, 30 \u00b0C road, full grip, no wind.'],
   ['--setup <name>', 'A setup you saved in the game.'],
   ['--volume <0 to 1>, --no-audio', 'Master volume, or no sound at all.'],
-  ['--ffb', 'Force feedback for a wheel (low strength).'],
+  ['--no-ffb, --ffb-cap 30', 'No force feedback, or every force at 30 % of the wheel’s strength or less. Without either, a wheel gets Assetto Corsa’s force feedback at full strength (since v1.1.7).'],
+  ['--clutch-override', 'Not Assetto Corsa’s: your clutch takes over from the automatic clutch while you hold it (as before v1.1.7).'],
   ['--list-devices', 'The pads and wheels that were found, and the bindings.'],
   ['--help', 'Every option.'],
 ];
@@ -87,7 +90,7 @@ const OPTIONS: [string, string][] = [
 
 <Page
   title="Download"
-  intro="One zip for Windows, nothing to install. You need your own copy of Assetto Corsa: rustyAC ships no game files."
+  intro="One zip for Windows or one tar.gz for Linux, nothing to install. You need your own copy of Assetto Corsa: rustyAC ships no game files."
   description={description}
   toc={TOC}
   ogImage={ogImage}
@@ -117,6 +120,25 @@ const OPTIONS: [string, string][] = [
                 </>
               )}
             </p>
+            {latest.linux && (
+              <>
+                <a class="btn rel__btn" href={latest.linux.url} rel="noopener">
+                  <Icon name="download" />
+                  Download for Linux
+                </a>
+                <p class="mono muted rel__file">
+                  {latest.linux.name} · {formatSize(latest.linux.size)}
+                  {latest.linux.sha256Url && (
+                    <>
+                      {' · '}
+                      <a href={latest.linux.sha256Url} rel="noopener">
+                        SHA-256
+                      </a>
+                    </>
+                  )}
+                </p>
+              </>
+            )}
           </div>
         ) : (
           <div class="rel__get">
@@ -179,14 +201,47 @@ $env:AC_ROOT = "D:\Games\assettocorsa"          (in PowerShell)</code></pre>
       <pre><code>rustyac.exe --track spa --windowed</code></pre>
     </li>
     <li>
-      Drive with the keyboard or an Xbox pad (the keys are below). A wheel is read through your Assetto Corsa
-      bindings. The window needs the keyboard focus: clicking another window pauses the drive.
+      Drive with the keyboard or an Xbox pad (the keys are below). For a wheel, pedals or a shifter, open Options,
+      Controls in the launcher: it is Assetto Corsa’s own controls window, and every change is saved at once. The
+      window needs the keyboard focus: clicking another window pauses the drive.
     </li>
     <li>Press <kbd>Esc</kbd> to quit.</li>
   </ol>
   <p>
     The first run writes <code>rustyac_controls.ini</code> next to <code>rustyac.exe</code> with the bindings it found
-    (your Assetto Corsa bindings if there are any). That file is yours to edit.
+    (your Assetto Corsa bindings if there are any). That file is yours to edit. Once the launcher’s controls window
+    has saved its own <code>controls.ini</code>, a drive uses the newer of the two and says which in its log.
+  </p>
+  <!-- docs/releases/v1.1.7.md ("The automatic clutch changed"); HOW_TO_RUN.txt -->
+  <p>
+    <strong>The clutch changed in v1.1.7.</strong> While the automatic clutch is on (it always is with the keyboard
+    or a pad), your clutch key, button or pedal does nothing, as in Assetto Corsa. Before, it took over while you
+    held it. To get that back, start with <code>--clutch-override</code> (or set <code>CLUTCH_OVERRIDE=1</code>
+    under <code>[RUSTYAC]</code> in <code>rustyac_controls.ini</code>).
+  </p>
+
+  <h2 id="linux">On Linux</h2>
+  <!-- docs/releases/v1.1.7.md ("Linux"); packaging/HOW_TO_RUN_LINUX.txt, sections 1 and 2 -->
+  <ul>
+    <li>
+      <strong>A 64-bit PC with glibc 2.35 or newer</strong> (Ubuntu 22.04, Debian 12, Mint 21, Fedora 36 and up),
+      Vulkan drivers for your graphics card and WebKitGTK 4.1 for the launcher.
+    </li>
+    <li>
+      <strong>Your own Assetto Corsa files.</strong> A Steam install under Proton is found by itself; otherwise the
+      launcher asks for the game’s folder or a zip of it.
+    </li>
+  </ul>
+  {!latest.linux && <p>The Linux download shows up at the top of this page once the release that has it is out on GitHub.</p>}
+  <ol>
+    <li>Unpack the tar.gz somewhere you can write to. <code>HOW_TO_RUN.txt</code> in it lists the packages for each distribution.</li>
+    <li>Run <code>./rustyac-launcher</code>, pick a car, a track and a session, then Drive. <code>./rustyac --help</code> lists the options for the game on its own.</li>
+  </ol>
+  <p>
+    It has the physics, the AI, the renderer on Vulkan, the sound, the HUD and menus, replays, online play and wheels
+    with force feedback. Not yet: post-processing (YEBIS), Python apps, VR, TrackIR, Steam achievements and CSP.
+    <a href={`${LINKS.github}/blob/master/docs/platform_differences.md`} rel="noopener">platform_differences.md</a>
+    lists every difference from Windows.
   </p>
 
   <h2 id="keys">Keys and gamepad</h2>
@@ -256,11 +311,14 @@ $env:AC_ROOT = "D:\Games\assettocorsa"          (in PowerShell)</code></pre>
   </div>
 
   <h2 id="limits">Honest limits</h2>
-  <!-- rustyAC docs/releases/v1.0.0.md ("Known gaps"), v1.1.0.md to v1.1.6.md; docs/platform_differences.md -->
+  <!-- rustyAC docs/releases/v1.0.0.md ("Known gaps"), v1.1.0.md to v1.1.7.md; docs/platform_differences.md -->
   <ul>
     <li>
-      <strong>Windows for now.</strong> The <a href="/play">browser build</a> is the other way to play it. Linux is
-      coming; macOS is planned.
+      <strong>Windows and Linux.</strong> Linux has <a href="#linux">a few gaps</a>, the
+      <a href="/play">browser build</a> is the third way to play it, and macOS is planned.
+    </li>
+    <li>
+      <strong>Rev lights.</strong> Logitech’s rev LEDs and Fanatec’s LEDs and display do not light up yet.
     </li>
     <li>
       <strong>Custom Shaders Patch is in progress.</strong> With <code>--csp</code>, cars and tracks that need its

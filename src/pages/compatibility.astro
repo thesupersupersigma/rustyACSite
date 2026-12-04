@@ -24,6 +24,8 @@ const TOC = [
   { id: 'cars', label: 'Cars' },
   { id: 'tracks', label: 'Tracks' },
   { id: 'csp', label: 'Custom Shaders Patch' },
+  { id: 'controls', label: 'Wheels and controls' },
+  { id: 'linux', label: 'Linux and the browser' },
   { id: 'check', label: 'Check your own install' },
 ];
 ---
@@ -205,6 +207,39 @@ const TOC = [
     One more thing to know: if CSP is switched on in your own Assetto Corsa, the same car will not handle the same
     there as in rustyAC until CSP’s physics is done. CSP changes the physics, even for a standard car. Without
     <code>--csp</code>, rustyAC matches the game without CSP.
+  </p>
+
+  <h2 id="controls">Wheels and controls</h2>
+  <!-- docs/releases/v1.1.7.md ("What's in it", "The automatic clutch changed", Known gaps) -->
+  <ul>
+    <li>
+      <strong>Assetto Corsa’s controls window</strong>, in the launcher on Windows and Linux (Options, Controls): the
+      bars and buttons move with your devices, you bind by clicking a box and moving the control, and invert, degrees
+      of rotation, the force-feedback settings and the calibration wizard are there. Every change is saved at once.
+    </li>
+    <li><strong>H-pattern shifters</strong> work as in Assetto Corsa.</li>
+    <li>
+      <strong>Force feedback as Assetto Corsa sends it</strong>: on for a wheel, at the strength set in the controls
+      window and the car’s own, with the game’s damper, its force post-processing and soft lock. Every force was
+      checked against Assetto Corsa’s own code. <code>--no-ffb</code> switches it off.
+    </li>
+    <li>
+      <strong>The clutch:</strong> since v1.1.7, while the automatic clutch is on (it always is with the keyboard or a
+      pad), your clutch key, button or pedal does nothing, as in Assetto Corsa. Before, it took over while you held it;
+      <code>--clutch-override</code> brings that back.
+    </li>
+    <li>Not yet: Logitech’s rev LEDs and Fanatec’s LEDs and display.</li>
+  </ul>
+
+  <h2 id="linux">Linux and the browser</h2>
+  <!-- docs/releases/v1.1.7.md ("Linux", Known gaps); docs/platform_differences.md -->
+  <p>
+    The Linux build (since v1.1.7) has the physics, the AI, the renderer
+    on Vulkan, the sound, the HUD and menus, replays, online play and wheels with force feedback. It does not have
+    post-processing (YEBIS), Python apps, VR, TrackIR, Steam achievements or CSP yet. The
+    <a href="/play">browser build</a> has no wheels and no CSP mode.
+    <a href={`${LINKS.github}/blob/master/docs/platform_differences.md`} rel="noopener">platform_differences.md</a>
+    lists every difference from Windows and when it is planned.
   </p>
 
   <h2 id="check">Check your own install</h2>

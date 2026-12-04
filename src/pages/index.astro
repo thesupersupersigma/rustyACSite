@@ -19,7 +19,7 @@ const jsonLd = {
   name: 'rustyAC',
   url: SITE_URL,
   description,
-  operatingSystem: 'Windows',
+  operatingSystem: 'Windows, Linux',
   applicationCategory: 'GameApplication',
   softwareVersion: release.tag.replace(/^v/, ''),
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
@@ -58,14 +58,14 @@ const proofHtml = PROOF_ROWS.map(
 
 <Base description={description} jsonLd={jsonLd}>
   <section class="hero wrap">
-    <p class="eyebrow hero__meta">{release.tag} · experimental · Windows</p>
+    <p class="eyebrow hero__meta">{release.tag} · experimental · Windows and Linux</p>
     <h1>Assetto Corsa, rebuilt from scratch in Rust.</h1>
     <p class="lede">
       Every system is checked against the original game until the numbers match bit for bit. All of Assetto Corsa 1.16
       is ported and proven. Custom Shaders Patch is next.
     </p>
     <div class="btn-row">
-      <a class="btn btn--primary" href="/download"><Icon name="download" />Download for Windows</a>
+      <a class="btn btn--primary" href="/download"><Icon name="download" />Download</a>
       <a class="btn" href="/play">Try in your browser</a>
       <a class="btn" href={LINKS.github} rel="noopener"><Icon name="github" />GitHub</a>
     </div>
@@ -136,7 +136,7 @@ const proofHtml = PROOF_ROWS.map(
         <p class="mono muted get__date">
           <time datetime={release.date}>{formatReleaseDate(release.date)}</time>
         </p>
-        <p class="muted">Windows 10 or 11 · your own Assetto Corsa install</p>
+        <p class="muted">Windows 10 or 11, or Linux · your own Assetto Corsa install</p>
         <div class="get__actions">
           <a class="btn btn--primary" href="/download"><Icon name="download" />Download</a>
           <a class="get__more" href={LINKS.releases} rel="noopener">All releases</a>

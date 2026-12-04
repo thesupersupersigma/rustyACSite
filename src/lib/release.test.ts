@@ -68,6 +68,17 @@ describe('parseReleases', () => {
     expect(only?.url).toBe(`${REPO}/releases/tag/v0.1.0`);
   });
 
+  it('reads the Linux tar.gz and its checksum', () => {
+    const asset = (name: string) => ({ name, size: 10, browser_download_url: `${REPO}/releases/download/v1.1.7/${name}` });
+    const [only] = parseReleases(
+      [release('v1.1.7', '2026-12-04T00:00:00Z', { assets: [asset('rustyAC-v1.1.7-linux-x64.tar.gz'), asset('rustyAC-v1.1.7-linux-x64.tar.gz.sha256')] })],
+      false,
+    );
+    expect(only?.linux?.name).toBe('rustyAC-v1.1.7-linux-x64.tar.gz');
+    expect(only?.linux?.sha256Url).toMatch(/\.tar\.gz\.sha256$/);
+    expect(only?.windows).toBeUndefined();
+  });
+
   it('throws on an answer with no release, so the caller falls back', () => {
     expect(() => parseReleases({ message: 'API rate limit exceeded' }, false)).toThrow();
     expect(() => parseReleases([], false)).toThrow();

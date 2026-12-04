@@ -30,6 +30,11 @@ const { releases } = Astro.props;
                   Windows zip ({formatSize(release.windows.size)})
                 </a>
               )}
+              {release.linux && (
+                <a href={release.linux.url} rel="noopener">
+                  Linux tar.gz ({formatSize(release.linux.size)})
+                </a>
+              )}
               {release.web && (
                 <a href={release.web.url} rel="noopener">
                   Browser preview zip ({formatSize(release.web.size)})

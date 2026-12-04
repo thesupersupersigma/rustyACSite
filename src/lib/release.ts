@@ -29,6 +29,8 @@ export interface Release {
   notesHtml: string;
   /** rustyAC-vX.Y.Z-windows-x64.zip */
   windows?: ReleaseAsset;
+  /** rustyAC-vX.Y.Z-linux-x64.tar.gz (since v1.1.7) */
+  linux?: ReleaseAsset;
   /** rustyAC-vX.Y.Z-web.zip (the browser preview) */
   web?: ReleaseAsset;
   fromFallback: boolean;
@@ -83,6 +85,7 @@ export function parseReleases(json: unknown, fromFallback: boolean): Release[] {
     };
 
     const windows = pick(`rustyAC-${tag}-windows-x64.zip`);
+    const linux = pick(`rustyAC-${tag}-linux-x64.tar.gz`);
     const web = pick(`rustyAC-${tag}-web.zip`);
     releases.push({
       tag,
@@ -91,6 +94,7 @@ export function parseReleases(json: unknown, fromFallback: boolean): Release[] {
       url: repoUrl(data['html_url']) ?? `${REPO}/releases/tag/${tag}`,
       notesHtml: renderNotes(text(data['body'])),
       ...(windows ? { windows } : {}),
+      ...(linux ? { linux } : {}),
       ...(web ? { web } : {}),
       fromFallback,
     });
