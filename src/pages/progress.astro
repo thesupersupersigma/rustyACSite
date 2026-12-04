@@ -9,7 +9,7 @@ const { all } = await getReleases();
 const released = new Set(all.map((r) => r.tag));
 
 const description =
-  'The rustyAC roadmap: five phases from one car on one track to the whole game, what is done, what is in progress and what is planned, plus every release.';
+  'The rustyAC roadmap: from one car on one track to the whole of Assetto Corsa 1.16 (done), then Custom Shaders Patch support, what is in progress and what is planned, plus every release.';
 
 const TOC = [
   ...PHASES.map((phase) => ({ id: `phase-${phase.n}`, label: `${phase.n}. ${phase.title}` })),
@@ -67,7 +67,7 @@ const TOC = [
   }
 
   <h2 id="later">Later</h2>
-  <p>Side quests for after the plain game works. No dates.</p>
+  <p>After Custom Shaders Patch. No dates.</p>
   <ul>
     {LATER.map((item) => <li>{item}</li>)}
   </ul>
