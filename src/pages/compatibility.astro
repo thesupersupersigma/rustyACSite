@@ -6,6 +6,7 @@ import { LINKS } from '../lib/site';
 import { reportUrl } from '../data/roadmap';
 import {
   CARS,
+  CSP_EXTRA,
   CAR_SYSTEMS,
   LOADED_TRACKS,
   LOOSE_OBJECTS,
@@ -28,7 +29,7 @@ const TOC = [
 
 <Page
   title="Compatibility"
-  intro="On the install it is tested on, every car and track that plain Assetto Corsa can load, loads in rustyAC. Content made only for Custom Shaders Patch is refused."
+  intro="On the install it is tested on, every car and track that plain Assetto Corsa can load, loads in rustyAC. With --csp, content that needs Custom Shaders Patch’s extended data loads too; the rest of CSP is in progress."
   description={description}
   toc={TOC}
 >
@@ -54,6 +55,12 @@ const TOC = [
     <strong>{CARS.loaded} of the {CARS.installed} installed cars load.</strong> The {CARS.refused} that are refused
     need Custom Shaders Patch, and plain Assetto Corsa cannot run them either.
   </p>
+  <!-- docs/releases/v1.1.0.md; docs/csp/port_c3.md -->
+  <p>
+    Since v1.1.0, cars marked as made for CSP are refused as plain Assetto Corsa refuses them, unless you start
+    rustyAC with <code>--csp</code>. With it, {CSP_EXTRA.cars} mod cars that need CSP’s extended data load on the
+    test install. These stay refused for now:
+  </p>
   <div class="table-wrap">
     <table>
       <thead>
@@ -63,7 +70,7 @@ const TOC = [
         {
           REFUSED_CARS.map((car) => (
             <tr>
-              <td class="mono">{car.folder}</td>
+              <td>{car.car}</td>
               <td>{car.reason}</td>
             </tr>
           ))
@@ -71,7 +78,6 @@ const TOC = [
       </tbody>
     </table>
   </div>
-  <p>The reports name cars by their folder under <code>content\cars</code>, so that is what is listed here.</p>
 
   <h3>What a car can have</h3>
   <div class="table-wrap">
@@ -168,20 +174,32 @@ const TOC = [
   </ul>
 
   <h2 id="csp">Custom Shaders Patch</h2>
-  <!-- docs/port/awd_ers.md, section 6 ("CSP is closed source"); docs/port/tracks.md, sections 6 and 8 -->
+  <!-- docs/port/awd_ers.md, section 6 ("CSP is closed source"); docs/releases/v1.1.0.md to v1.1.6.md; docs/csp/port_c3.md -->
   <p>
     Custom Shaders Patch (CSP) is a closed-source add-on that changes Assetto Corsa itself, and some cars and tracks
-    are made only for it. rustyAC is a port of plain Assetto Corsa and does not implement CSP.
+    are made only for it. By default rustyAC is plain Assetto Corsa 1.16. CSP support is being built, and it is
+    switched on with <code>--csp</code> (or <code>[CSP] ENABLED=1</code> in <code>cfg\rustyac.ini</code>):
   </p>
+  <ul>
+    <li>
+      <strong>Since v1.1.0</strong>, cars and tracks that need CSP’s extended data load with it: {CSP_EXTRA.cars} cars
+      and {CSP_EXTRA.layouts} track layouts on the test install.
+    </li>
+    <li><strong>Since v1.1.6</strong>, it joins AssettoServer’s CSP servers as CSP does.</li>
+    <li>
+      CSP’s own physics engine is being ported. It is still experimental, behind <code>--csp --csp-core</code>, and
+      does not match CSP yet. <a href="/progress">Progress</a> has the plan.
+    </li>
+  </ul>
   <p>
     <strong>Refused</strong> means rustyAC stops with a message that names the file and the reason, instead of
-    loading something it would get wrong. Each refused car and track above is either not installed or made only for CSP, and plain Assetto Corsa cannot
-    load it either. Nothing is decrypted.
+    loading something it would get wrong.
   </p>
   <!-- rustyAC README.md; docs/port/grip_investigation.md -->
   <p>
     One more thing to know: if CSP is switched on in your own Assetto Corsa, the same car will not handle the same
-    there as in rustyAC. CSP changes the physics, even for a standard car. rustyAC matches the game without it.
+    there as in rustyAC until CSP’s physics is done. CSP changes the physics, even for a standard car. Without
+    <code>--csp</code>, rustyAC matches the game without CSP.
   </p>
 
   <h2 id="check">Check your own install</h2>

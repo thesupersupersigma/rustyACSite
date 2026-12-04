@@ -162,9 +162,16 @@ const OPTIONS: [string, string][] = [
 $env:AC_ROOT = "D:\Games\assettocorsa"          (in PowerShell)</code></pre>
 
   <h2 id="first-run">First run</h2>
-  <!-- HOW_TO_RUN.txt, section 2 "Commands"; the default car and road: crates/rustyac-game/src/cli.rs -->
+  <!-- HOW_TO_RUN.txt, section 2 "Commands" (and rustyac-launcher.exe); docs/releases/v1.0.0.md ("not Program Files"); the default car and road: crates/rustyac-game/src/cli.rs -->
   <ol>
-    <li>Unzip the download anywhere. <code>HOW_TO_RUN.txt</code> in it is the full guide.</li>
+    <li>
+      Unzip the download somewhere you can write to (not <code>Program Files</code>). <code>HOW_TO_RUN.txt</code> in it
+      is the full guide.
+    </li>
+    <li>
+      The easy way: run <code>rustyac-launcher.exe</code>. It is Assetto Corsa’s own launcher, with your game’s
+      theme: pick a car, a track and a session, then Start. The rest of this list is the command line.
+    </li>
     <li>Open a console (cmd or PowerShell) in that folder.</li>
     <li>
       Run <code>rustyac.exe</code>. It starts the Ferrari F2004 on an endless flat road, full screen. To drive on a
@@ -249,14 +256,20 @@ $env:AC_ROOT = "D:\Games\assettocorsa"          (in PowerShell)</code></pre>
   </div>
 
   <h2 id="limits">Honest limits</h2>
-  <!-- rustyAC README.md; HOW_TO_RUN.txt intro and section 1; docs/port/renderer_leftovers.md ("rustyAC has no menu") -->
+  <!-- rustyAC docs/releases/v1.0.0.md ("Known gaps"), v1.1.0.md to v1.1.6.md; docs/platform_differences.md -->
   <ul>
-    <li><strong>It is very experimental.</strong> One car on a track or on an endless flat road.</li>
-    <li><strong>Windows only.</strong> The <a href="/play">browser preview</a> is the only other way to try it.</li>
-    <li><strong>No menus yet.</strong> You start it from the command line, with the options above.</li>
     <li>
-      <strong>Cars and tracks made only for Custom Shaders Patch are refused</strong>, with a message that says so.
+      <strong>Windows for now.</strong> The <a href="/play">browser build</a> is the other way to play it. Linux is
+      coming; macOS is planned.
+    </li>
+    <li>
+      <strong>Custom Shaders Patch is in progress.</strong> With <code>--csp</code>, cars and tracks that need its
+      extended data load; its own physics, look and Lua come later, and the launcher has no CSP setting yet.
       <a href="/compatibility">What loads and what does not</a>.
+    </li>
+    <li>
+      <strong>A few rare gaps</strong> in the plain game, each listed with its size in
+      <a href={`${LINKS.github}/blob/master/docs/port/leftovers.md`} rel="noopener">leftovers.md</a>.
     </li>
     <li>
       <strong>Things break.</strong> When they do, tell us in the <a href={LINKS.discord} rel="noopener">Discord</a

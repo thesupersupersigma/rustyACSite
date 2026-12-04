@@ -226,7 +226,7 @@ const PROOFS: { what: string; count: string; result: string; report: string }[] 
     </li>
   </ul>
   <p>
-    That copy is what lets the <a href="/play">browser preview</a> stay exact. It is also the desktop's fallback
+    That copy is what lets the <a href="/play">browser build</a> stay exact. It is also the desktop's fallback
     when the DLL is not installed.
   </p>
 
@@ -267,19 +267,23 @@ const PROOFS: { what: string; count: string; result: string; report: string }[] 
     </li>
     <!-- docs/port/audio.md section 5.2 -->
     <li><strong>The sound mix.</strong> The calls are identical; the mixed samples are not, because FMOD is random.</li>
-    <!-- docs/port/postfx.md line 61 and section 9; docs/port/renderer_core.md lines 120-123 (the inputs the test hands to both sides) -->
+    <!-- docs/port/yebis.md (v0.50.0); docs/releases/v1.0.0.md, "Known gaps"; docs/port/renderer_core.md lines 120-123 (the inputs the test hands to both sides) -->
     <li>
-      <strong>The picture.</strong> The game's post-processing filters are not ported yet. The pixel proofs are for
-      the renderer without them. And the test gives both sides some of the same inputs (the track models, the
-      camera), so a mistake in those would not show as a difference.
+      <strong>The picture.</strong> The game's post-processing (YEBIS) is ported and proven too, for every filter it
+      ships at every video setting, apart from rare cases listed as known gaps. And the test gives both sides some of
+      the same inputs (the track models, the camera), so a mistake in those would not show as a difference.
     </li>
     <!-- docs/port/drivetrain.md section 6.3; docs/port/whole_car.md sections 3.4 and 6.3 -->
     <li>
       <strong>Code no test reached.</strong> A recorded drive only proves the branches it takes. The reports list
       the ones that were ported from the disassembly but never run against the game.
     </li>
-    <!-- docs/port/tracks.md section 8; docs/port/several_cars.md -->
-    <li><strong>What is not ported at all</strong>: AI drivers, race rules, menus. See <a href="/progress">progress</a>.</li>
+    <!-- docs/releases/v1.0.0.md, "Known gaps"; docs/port/leftovers.md -->
+    <li>
+      <strong>What is not ported yet</strong>: Custom Shaders Patch (in progress, see <a href="/progress">progress</a>)
+      and Assetto Corsa's showroom. The rare gaps left in the plain game are listed with their size in
+      <a href={`${LINKS.github}/blob/master/docs/port/leftovers.md`} rel="noopener">leftovers.md</a>.
+    </li>
   </ul>
   <p>
     All of it is in the open: the <a href={LINKS.docs} rel="noopener">reports</a> say what was run, how to run it

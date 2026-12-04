@@ -48,7 +48,7 @@ const CONTROLS: [string, string, string][] = [
 
 <Page
   title="Play in your browser"
-  intro="The same physics as the desktop build, compiled to WebAssembly and running in a browser tab. It is a preview."
+  intro="The same game as the Windows build, compiled to WebAssembly and running in a browser tab: AC’s launcher, renderer, HUD and sound."
   description={description}
   toc={TOC}
 >
@@ -91,23 +91,31 @@ const CONTROLS: [string, string, string][] = [
   />
 
   <h2 id="what">What it is</h2>
-  <!-- rustyAC docs/web.md intro; docs/port/web.md section 3.2 (160 drives, 1,787,777 steps) and the self-test (10,000 steps, three car and track pairs) -->
+  <!-- rustyAC docs/releases/v1.0.0.md ("Browser build"); v1.1.2.md (the Debug view fallback); docs/port/web.md section 3.2 (160 drives, 1,787,777 steps) and the self-test (10,000 steps, three car and track pairs) -->
   <p>
-    The preview is rustyAC's physics, the same Rust code as the desktop build, compiled to WebAssembly. It is
-    bit-exact with the desktop: 160 recorded drives (1,787,777 physics steps) were replayed through the WebAssembly
-    build and every step matched. In the browser itself, a 10,000-step test drive on three car and track pairs ends
-    in the same state as on the desktop.
+    It is rustyAC, the same Rust code as the Windows build, compiled to WebAssembly: Assetto Corsa's launcher, the
+    physics and the AI, AC's renderer on WebGPU (with a simpler debug view when that cannot run, and the page says
+    why), the HUD, menus and apps, AC's sound through FMOD's HTML5 build, and online play through a WebSocket gateway.
   </p>
-  <h3>What it is not</h3>
-  <!-- docs/web.md intro; docs/port/web.md section 7 "What is missing" -->
+  <p>
+    The physics is bit-exact with the desktop: 160 recorded drives (1,787,777 physics steps) were replayed through
+    the WebAssembly build and every step matched. In the browser itself, a 10,000-step test drive on three car and
+    track pairs ends in the same state as on the desktop.
+  </p>
+  <h3>What it cannot do</h3>
+  <!-- docs/platform_differences.md (the Browser column); docs/releases/v1.0.0.md ("Known gaps", Browser) -->
   <ul>
-    <li><strong>No sound.</strong></li>
+    <li><strong>No post-processing</strong> (YEBIS) and no Python apps.</li>
+    <li><strong>No wheels and no force feedback.</strong> The browser only sees gamepads.</li>
+    <li>No VR, triple screens, TrackIR or Steam, and no Custom Shaders Patch mode.</li>
     <li>
-      <strong>A simple picture.</strong> It is a small renderer of its own (WebGPU, or WebGL2 where the browser has no
-      WebGPU), not Assetto Corsa's: no shadows, no reflections, no sky.
+      Keys follow their place on the keyboard, not the letter printed on them. A few settings files are not saved on
+      exit, and F5's free camera is missing.
     </li>
-    <li><strong>One car on the track.</strong> Picking another car or track reloads the page.</li>
-    <li>No wheel and no force feedback. Your own key bindings and saved setups are not read.</li>
+    <li>
+      The full list, next to Windows and Linux:
+      <a href={`${LINKS.github}/blob/master/docs/platform_differences.md`} rel="noopener">platform_differences.md</a>.
+    </li>
   </ul>
 
   <h2 id="need">What you need</h2>

@@ -43,8 +43,8 @@ export const FAQ: FaqGroup[] = [
         // docs/port/sctm.md, section 4 ("Rust never contracts or reorders float operations on its own"); docs/port/web.md (the same crates as WebAssembly)
         id: 'rust',
         question: 'Why Rust?',
-        html: `<p>rustyAC is a rewrite of the game (still in progress), not a patch on the original program, and Rust is the language it is written in. Two things about Rust help a port like this. Built the way rustyAC builds it, it never reorders or merges floating-point operations by itself, so the code computes exactly what is written, which a bit-exact port depends on. And the same code compiles to WebAssembly, which is how the browser preview runs the same physics. ${a('/how-it-works', 'How it works')} has the whole method.</p>`,
-        text: 'rustyAC is a rewrite of the game (still in progress), not a patch on the original program, and Rust is the language it is written in. Two things about Rust help a port like this. Built the way rustyAC builds it, it never reorders or merges floating-point operations by itself, so the code computes exactly what is written, which a bit-exact port depends on. And the same code compiles to WebAssembly, which is how the browser preview runs the same physics.',
+        html: `<p>rustyAC is a rewrite of the game, not a patch on the original program, and Rust is the language it is written in. Two things about Rust help a port like this. Built the way rustyAC builds it, it never reorders or merges floating-point operations by itself, so the code computes exactly what is written, which a bit-exact port depends on. And the same code compiles to WebAssembly, which is how the browser build runs the same physics. ${a('/how-it-works', 'How it works')} has the whole method.</p>`,
+        text: 'rustyAC is a rewrite of the game, not a patch on the original program, and Rust is the language it is written in. Two things about Rust help a port like this. Built the way rustyAC builds it, it never reorders or merges floating-point operations by itself, so the code computes exactly what is written, which a bit-exact port depends on. And the same code compiles to WebAssembly, which is how the browser build runs the same physics.',
       },
       {
         id: 'who',
@@ -72,32 +72,39 @@ export const FAQ: FaqGroup[] = [
         text: 'Yes. The tracks, the car models, the car data and the sound are all read from your own Assetto Corsa install. rustyAC finds it by itself in Steam’s usual place and in every other Steam library.',
       },
       {
-        // docs/port/tracks.md, sections 6 and 8; docs/port/suspensions.md, section 4; README.md
+        // rustyAC docs/releases/v1.1.0.md to v1.1.6.md; docs/csp/plan.md
         id: 'csp',
         question: 'Does Custom Shaders Patch (CSP) work?',
-        html: `<p>No. rustyAC is plain Assetto Corsa and does not implement CSP. Cars and tracks made only for CSP are refused with a message that says so, and CSP’s extras on a plain track are ignored. ${a('/compatibility', 'Compatibility')} lists what loads.</p><p>It also means a car will not handle the same in rustyAC as in your own game if CSP is switched on there: CSP changes the physics.</p>`,
-        text: 'No. rustyAC is plain Assetto Corsa and does not implement CSP. Cars and tracks made only for CSP are refused with a message that says so, and CSP’s extras on a plain track are ignored. It also means a car will not handle the same in rustyAC as in your own game if CSP is switched on there: CSP changes the physics.',
+        html: `<p>Partly, and it is the work in progress. By default rustyAC is plain Assetto Corsa 1.16, bit for bit. With <code>--csp</code> (since v1.1.0) it reads CSP’s extended car and track data, so mod cars that need CSP for that data load, and it joins AssettoServer’s CSP servers (v1.1.6). CSP’s own physics engine is being ported and is still experimental, behind <code>--csp --csp-core</code>. CSP’s look (its lights, weather and rain), its Lua apps and its COSMIC suspension come later. ${a('/progress', 'Progress')} shows where it stands.</p><p>Until CSP’s physics is done, a car will not handle the same in rustyAC as in your own game if CSP is switched on there: CSP changes the physics, even for a standard car.</p>`,
+        text: 'Partly, and it is the work in progress. By default rustyAC is plain Assetto Corsa 1.16, bit for bit. With --csp (since v1.1.0) it reads CSP’s extended car and track data, so mod cars that need CSP for that data load, and it joins AssettoServer’s CSP servers (v1.1.6). CSP’s own physics engine is being ported and is still experimental, behind --csp --csp-core. CSP’s look (its lights, weather and rain), its Lua apps and its COSMIC suspension come later. Until CSP’s physics is done, a car will not handle the same in rustyAC as in your own game if CSP is switched on there: CSP changes the physics, even for a standard car.',
       },
       {
-        // HOW_TO_RUN.txt, section 2 (race.ini and assists.ini); docs/port/conditions.md
+        // HOW_TO_RUN.txt, section 2 (rustyac-launcher.exe; race.ini and assists.ini); brainstorm.md, Roadmap ("Content Manager support" after v2.0)
         id: 'content-manager',
         question: 'Does it work with Content Manager?',
-        html: '<p>rustyAC is started on its own, from the command line. It reads the session you last set up (temperatures, grip, wind and driving aids) from Assetto Corsa’s own settings files, and those are the files Content Manager writes too. So the conditions and aids of a session set up in Content Manager are the ones rustyAC drives with; the car and track still come from the command line.</p>',
-        text: 'rustyAC is started on its own, from the command line. It reads the session you last set up (temperatures, grip, wind and driving aids) from Assetto Corsa’s own settings files, and those are the files Content Manager writes too. So the conditions and aids of a session set up in Content Manager are the ones rustyAC drives with; the car and track still come from the command line.',
+        html: '<p>Not yet: Content Manager starts Assetto Corsa, not rustyAC, and support for it is planned for later. rustyAC comes with Assetto Corsa’s own launcher instead (<code>rustyac-launcher.exe</code>). Started on its own, <code>rustyac.exe</code> reads the conditions and driving aids of the session you last set up from Assetto Corsa’s settings files, and Content Manager writes those files too.</p>',
+        text: 'Not yet: Content Manager starts Assetto Corsa, not rustyAC, and support for it is planned for later. rustyAC comes with Assetto Corsa’s own launcher instead (rustyac-launcher.exe). Started on its own, rustyac.exe reads the conditions and driving aids of the session you last set up from Assetto Corsa’s settings files, and Content Manager writes those files too.',
       },
       {
-        // HOW_TO_RUN.txt, section 1; docs/port/suspensions.md, section 5
+        // HOW_TO_RUN.txt, section 1; docs/releases/v1.1.0.md (--csp) and v1.1.6.md (adding cars and tracks)
         id: 'mods',
         question: 'Do mods work?',
-        html: `<p>A mod car or track that plain Assetto Corsa can load works in rustyAC too. One that needs CSP does not. See ${a('/compatibility', 'compatibility')}.</p>`,
-        text: 'A mod car or track that plain Assetto Corsa can load works in rustyAC too. One that needs CSP does not.',
+        html: `<p>A mod car or track that plain Assetto Corsa can load works in rustyAC too. Mod cars that need CSP only for its extended data load with <code>--csp</code>; those that need CSP’s own suspension, or whose files are encrypted for CSP, do not yet. Since v1.1.6 you can add cars and tracks from a folder or a zip, in the launcher and in the browser. See ${a('/compatibility', 'compatibility')}.</p>`,
+        text: 'A mod car or track that plain Assetto Corsa can load works in rustyAC too. Mod cars that need CSP only for its extended data load with --csp; those that need CSP’s own suspension, or whose files are encrypted for CSP, do not yet. Since v1.1.6 you can add cars and tracks from a folder or a zip, in the launcher and in the browser.',
       },
       {
-        // HOW_TO_RUN.txt, section 1; docs/web.md
+        // docs/platform_differences.md; docs/releases/v1.1.6.md ("Linux: coming"); docs/platforms.md
         id: 'mac-linux',
         question: 'Does it run on Mac or Linux?',
-        html: `<p>The desktop build is Windows only (Windows 10 or 11, 64-bit). The ${a('/play', 'browser preview')} runs in Chrome or Edge on a computer (tested in Chrome only), and still needs your own Assetto Corsa folder.</p>`,
-        text: 'The desktop build is Windows only (Windows 10 or 11, 64-bit). The browser preview runs in Chrome or Edge on a computer (tested in Chrome only), and still needs your own Assetto Corsa folder.',
+        html: `<p>Today: Windows 10 or 11 (64-bit), and ${a('/play', 'the browser')} (Chrome or Edge on a computer). <strong>Linux is coming</strong>: it runs on a real Linux PC, and the first release waits for a tester’s results. macOS is planned after Linux. What differs between them is listed in ${a(`${LINKS.github}/blob/master/docs/platform_differences.md`, 'platform_differences.md')}. Every build needs your own Assetto Corsa files.</p>`,
+        text: 'Today: Windows 10 or 11 (64-bit), and the browser (Chrome or Edge on a computer). Linux is coming: it runs on a real Linux PC, and the first release waits for a tester’s results. macOS is planned after Linux. What differs between them is listed in docs/platform_differences.md on GitHub. Every build needs your own Assetto Corsa files.',
+      },
+      {
+        // docs/platform_differences.md (the Browser column); docs/releases/v1.0.0.md ("Known gaps", Browser); v1.1.6.md
+        id: 'browser',
+        question: 'What can the browser build not do?',
+        html: `<p>It runs the same game: the launcher, the physics, the AI, AC’s renderer on WebGPU, the HUD and apps, the sound and online play. What it lacks: post-processing (YEBIS), Python apps, VR and triple screens, TrackIR, Steam, and wheels and force feedback (gamepads only). It has no CSP mode. Keys follow their place on the keyboard, not the letter printed on them, and a few settings files are not saved on exit. ${a(`${LINKS.github}/blob/master/docs/platform_differences.md`, 'The full list')}.</p>`,
+        text: 'It runs the same game: the launcher, the physics, the AI, AC’s renderer on WebGPU, the HUD and apps, the sound and online play. What it lacks: post-processing (YEBIS), Python apps, VR and triple screens, TrackIR, Steam, and wheels and force feedback (gamepads only). It has no CSP mode. Keys follow their place on the keyboard, not the letter printed on them, and a few settings files are not saved on exit.',
       },
     ],
   },
@@ -105,25 +112,25 @@ export const FAQ: FaqGroup[] = [
     title: 'What it can do',
     items: [
       {
-        // multiplayer was taken off the roadmap until it is known to be possible (2026-10-11)
+        // docs/releases/v1.0.0.md ("Online"); docs/port/multiplayer.md, multiplayer_web.md; docs/releases/v1.1.6.md
         id: 'multiplayer',
         question: 'Is there multiplayer?',
-        html: '<p>Not yet. Whether and how it can work is still being looked into, so there is no promise yet.</p>',
-        text: 'Not yet. Whether and how it can work is still being looked into, so there is no promise yet.',
+        html: '<p>Yes. rustyAC joins Assetto Corsa servers (<code>acServer</code>) with the game’s own online client, ported one to one; the browser joins through a WebSocket gateway next to the server. With <code>--csp</code> it also joins AssettoServer’s CSP servers and shows their AI traffic, except servers that ask for a Steam ticket, which comes later.</p>',
+        text: 'Yes. rustyAC joins Assetto Corsa servers (acServer) with the game’s own online client, ported one to one; the browser joins through a WebSocket gateway next to the server. With --csp it also joins AssettoServer’s CSP servers and shows their AI traffic, except servers that ask for a Steam ticket, which comes later.',
       },
       {
-        // brainstorm.md ROADMAP, phase 4 (task 25); HOW_TO_RUN.txt, section 2 (--autodrive)
+        // docs/port/ai.md (v0.27.0); docs/port/web_launcher.md (AI in the browser, v0.37.2)
         id: 'ai',
         question: 'Are there AI opponents?',
-        html: '<p>Not yet. AI drivers are planned. Today you drive alone; <code>--autodrive</code> lets you watch a simple driver follow the track’s line.</p>',
-        text: 'Not yet. AI drivers are planned. Today you drive alone; the --autodrive option lets you watch a simple driver follow the track’s line.',
+        html: '<p>Yes: the game’s own AI drivers, in quick races, race weekends and the other modes, on the desktop and in the browser.</p>',
+        text: 'Yes: the game’s own AI drivers, in quick races, race weekends and the other modes, on the desktop and in the browser.',
       },
       {
-        // brainstorm.md ROADMAP, phase 5 (tasks 27-28); docs/port/renderer_leftovers.md ("rustyAC has no menu")
+        // docs/port/launcher.md, menus.md, gui_hud.md, apps_user.md; docs/releases/v1.0.0.md
         id: 'menus',
         question: 'Are there menus?',
-        html: `<p>Not yet. You start rustyAC from the command line and pick the car and track with options. ${a('/download#options', 'The common ones')} are on the download page.</p>`,
-        text: 'Not yet. You start rustyAC from the command line and pick the car and track with options.',
+        html: '<p>Yes: Assetto Corsa’s own launcher (with the theme from your install), its in-game menus, the HUD, the setup editor and the apps. The command line still works too.</p>',
+        text: 'Yes: Assetto Corsa’s own launcher (with the theme from your install), its in-game menus, the HUD, the setup editor and the apps. The command line still works too.',
       },
     ],
   },

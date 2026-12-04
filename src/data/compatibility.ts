@@ -12,17 +12,19 @@
 export const CARS = { installed: 123, loaded: 119, refused: 4 };
 
 export interface RefusedCar {
-  folder: string;
+  /** what the car is: mod cars are described, never named (their makers' content stays off the site) */
+  car: string;
   reason: string;
 }
 
-// docs/port/suspensions.md, section 4; docs/port/awd_ers.md, section 6
+// docs/port/suspensions.md, section 4; docs/csp/port_c3.md (still refused with --csp, v1.1.0)
 export const REFUSED_CARS: RefusedCar[] = [
-  { folder: 'vrc_formula_alpha_2025_csp', reason: 'Its suspension type, COSMIC, is Custom Shaders Patch’s own.' },
-  { folder: 'vrc_formula_alpha_2026_csp', reason: 'Its suspension type, COSMIC, is Custom Shaders Patch’s own.' },
-  { folder: 'vrc_formula_beta_2024_csp', reason: 'Its suspension type, COSMIC, is Custom Shaders Patch’s own.' },
-  { folder: 'urd_darche_992_23', reason: 'Its data files are encrypted for Custom Shaders Patch. rustyAC does not decrypt them.' },
+  { car: 'Three mod cars with COSMIC suspension', reason: 'COSMIC is Custom Shaders Patch’s own suspension type. It is planned, with CSP’s config and Lua.' },
+  { car: 'One mod car encrypted for CSP', reason: 'Its data files are encrypted for Custom Shaders Patch by its maker. It is refused, with or without --csp.' },
 ];
+
+// docs/csp/port_c3.md and docs/releases/v1.1.0.md: "15 more cars" and "6 more track layouts" with --csp
+export const CSP_EXTRA = { cars: 15, layouts: 6 };
 
 export interface Support {
   what: string;
@@ -100,16 +102,15 @@ export const REFUSED_TRACKS: RefusedTrack[] = [
 
 export const REFUSED_TRACK_REASON: Record<RefusedTrack['kind'], string> = {
   'not-installed': 'Not installed: only the menu entry of a track that is not owned is there.',
-  csp: 'Made for Custom Shaders Patch only: plain Assetto Corsa cannot read its surfaces file either.',
+  // docs/csp/port_c3.md: these load with --csp since v1.1.0
+  csp: 'Made for Custom Shaders Patch: plain Assetto Corsa cannot read its surfaces file either. Loads with --csp since v1.1.0.',
 };
 
 // docs/port/tracks.md, section 1: "13 of your tracks have loose objects (282 in all ...)"
 export const LOOSE_OBJECTS = { tracks: 13, objects: 282 };
 
-// docs/port/tracks.md, section 8 "What is not there"; docs/port/several_cars.md
+// Races, the drag mode and sessions came in v0.27.0-v0.45.0 (docs/port/ai.md, race_rules.md,
+// game_modes.md). Left: CSP's look, planned (docs/releases/v1.1.6.md, Known gaps; /progress phase 12).
 export const TRACK_LIMITS: string[] = [
-  'A race: the grid, AI drivers, flags, pit stops and penalties.',
-  'The game’s drag mode, with its own timing and start lights. The drag strips load and can be driven.',
-  'A second session after the first, such as qualifying after practice.',
-  'Custom Shaders Patch’s extras on a plain track are ignored.',
+  'Custom Shaders Patch’s extras on a track (its lights, weather and rain) are not drawn yet, with or without --csp.',
 ];
