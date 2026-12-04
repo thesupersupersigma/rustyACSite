@@ -1,5 +1,5 @@
 // "What works today" on the homepage. Edit this list to change the grid. Sources: rustyAC's
-// docs/releases/ (v1.0.0 to v1.1.6) and docs/platform_differences.md; every release task updates it.
+// docs/releases/ (v1.0.0 to v1.1.7) and docs/platform_differences.md; every release task updates it.
 export type Status = 'done' | 'mostly' | 'progress' | 'coming' | 'planned';
 
 export interface StatusRow {
@@ -32,8 +32,10 @@ export const STATUS_ROWS: StatusRow[] = [
   { area: 'Browser', status: 'mostly', detail: 'The launcher, renderer, HUD and sound in a tab; no post-processing' },
   // docs/releases/v1.1.0.md to v1.1.6.md
   { area: 'Custom Shaders Patch', status: 'progress', detail: '--csp: extended car data, CSP servers; its own physics core is experimental' },
-  // docs/releases/v1.1.6.md ("Linux: coming"); docs/platforms.md
-  { area: 'Linux', status: 'coming', detail: 'Runs on a real Linux PC; the first release waits for a tester’s results' },
+  // docs/releases/v1.1.7.md ("Linux", Known gaps); docs/platform_differences.md
+  { area: 'Linux', status: 'mostly', detail: 'A native build since v1.1.7; no post-processing, Python apps, VR or CSP yet' },
+  // docs/releases/v1.1.7.md (W6, I1, F1, F2; Known gaps: the rev LEDs)
+  { area: 'Wheels and force feedback', status: 'mostly', detail: 'AC’s controls window, H-pattern shifters, AC’s force feedback and damper (v1.1.7); no rev LEDs yet' },
   // docs/platform_differences.md ("macOS is not built yet")
   { area: 'macOS', status: 'planned', detail: 'After Linux' },
 ];

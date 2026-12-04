@@ -297,6 +297,22 @@ export const PHASES: Phase[] = [
       { id: 'look-3', title: 'Sound, Lua apps, input and VR', detail: 'CSP’s audio, its Lua apps, and what it adds for wheels and VR.', status: 'planned' },
     ],
   },
+  {
+    n: 13,
+    title: 'Linux and wheels',
+    status: 'progress',
+    intro: 'A native Linux build, and wheels set up and driven the way Assetto Corsa does it, on every system.',
+    tasks: [
+      // docs/releases/v1.1.7.md ("Linux"); rustyAC docs/platforms.md (P3, P3b-P3d)
+      { id: 'P3', title: 'Linux', detail: 'A native Linux build (glibc 2.35 or newer) that reads your own Assetto Corsa files from a Steam install under Proton.', status: 'done', version: 'v1.1.7' },
+      // docs/releases/v1.1.7.md (W6, I1); rustyAC docs/platforms.md
+      { id: 'W6', title: 'AC’s controls window and shifters', detail: 'Assetto Corsa’s own controls window in the launcher on Windows and Linux, and H-pattern shifters.', status: 'done', version: 'v1.1.7' },
+      // docs/releases/v1.1.7.md (F1, F2, R3); rustyAC docs/platforms.md 18-20
+      { id: 'F1', title: 'Force feedback as AC', detail: 'AC’s force with no cap, its damper and post-processor, and its gyro and low-speed keys.', status: 'done', version: 'v1.1.7' },
+      // docs/releases/v1.1.7.md, Known gaps
+      { id: 'F3', title: 'Rev LEDs', detail: 'Logitech’s and Fanatec’s rev lights and display, as the game drives them.', status: 'planned' },
+    ],
+  },
 ];
 
 /** brainstorm.md, Roadmap, "After v2.0"; macOS: docs/platform_differences.md. */
