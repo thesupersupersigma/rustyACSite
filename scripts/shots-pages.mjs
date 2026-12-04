@@ -96,7 +96,10 @@ async function saveWebp(png, file) {
   let width = meta.width ?? 1440;
   for (;;) {
     for (const quality of [82, 72, 62, 52, 42]) {
-      const out = await sharp(png, { limitInputPixels: false })
+      let img = sharp(png, { limitInputPixels: false });
+      // shortcut: WebP stops at 16,383 px, so a taller page (/progress on a phone) is cut at the bottom; split it into parts if the bottom matters
+      if ((meta.height ?? 0) > 16383) img = img.extract({ left: 0, top: 0, width: meta.width ?? 1440, height: 16383 });
+      const out = await img
         .resize({ width, withoutEnlargement: true })
         .webp({ quality, effort: 5 })
         .toBuffer();
