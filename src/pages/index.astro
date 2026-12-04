@@ -61,8 +61,8 @@ const proofHtml = PROOF_ROWS.map(
     <p class="eyebrow hero__meta">{release.tag} · experimental · Windows</p>
     <h1>Assetto Corsa, rebuilt from scratch in Rust.</h1>
     <p class="lede">
-      Every system is checked against the original game until the numbers match bit for bit. Physics, sound and the
-      renderer are already ported.
+      Every system is checked against the original game until the numbers match bit for bit. All of Assetto Corsa 1.16
+      is ported and proven. Custom Shaders Patch is next.
     </p>
     <div class="btn-row">
       <a class="btn btn--primary" href="/download"><Icon name="download" />Download for Windows</a>
@@ -146,8 +146,8 @@ const proofHtml = PROOF_ROWS.map(
         <p class="eyebrow">Play</p>
         <h2 class="get__title">In your browser</h2>
         <p class="muted">
-          Try it in your browser: the same physics compiled to WebAssembly. You open your own Assetto Corsa folder;
-          nothing is uploaded. Chrome or Edge.
+          Try it in your browser: the same game compiled to WebAssembly, with AC's launcher, renderer and sound. You
+          open your own Assetto Corsa folder; nothing is uploaded. Chrome or Edge.
         </p>
         <div class="get__actions">
           <a class="btn" href="/play">Try in your browser<Icon name="arrow" /></a>
@@ -276,7 +276,12 @@ const proofHtml = PROOF_ROWS.map(
     border-color: var(--accent);
   }
 
-  .dot--preview {
+  .dot--progress {
+    border-color: var(--accent);
+    background: linear-gradient(90deg, var(--accent) 50%, transparent 50%);
+  }
+
+  .dot--coming {
     background: var(--muted);
     border-color: var(--muted);
   }

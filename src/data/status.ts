@@ -1,5 +1,6 @@
-// "What works today" on the homepage. Edit this list to change the grid.
-export type Status = 'done' | 'mostly' | 'preview' | 'planned';
+// "What works today" on the homepage. Edit this list to change the grid. Sources: rustyAC's
+// docs/releases/ (v1.0.0 to v1.1.6) and docs/platform_differences.md; every release task updates it.
+export type Status = 'done' | 'mostly' | 'progress' | 'coming' | 'planned';
 
 export interface StatusRow {
   area: string;
@@ -10,17 +11,29 @@ export interface StatusRow {
 export const STATUS_LABEL: Record<Status, string> = {
   done: 'done',
   mostly: 'mostly done',
-  preview: 'preview',
+  progress: 'in progress',
+  coming: 'coming',
   planned: 'planned',
 };
 
 export const STATUS_ROWS: StatusRow[] = [
-  { area: 'Tyres', status: 'done', detail: '329,734 rows of the tyre formula identical' },
-  { area: 'Car physics', status: 'done', detail: '119 of 123 installed cars load' },
-  { area: 'Tracks', status: 'done', detail: 'All 44 drivable layouts, 8.8 M ray casts identical' },
-  { area: 'Contacts and damage', status: 'done', detail: 'Walls, rollovers, bent steering, tyre bursts' },
-  { area: 'Sound', status: 'done', detail: "16.7 M FMOD calls identical to AC's" },
-  { area: 'Renderer', status: 'mostly', detail: 'Identical D3D11 commands and pixels on 70+ frames' },
-  { area: 'Browser preview', status: 'preview', detail: 'The same physics as WebAssembly, bit-exact with the desktop' },
-  { area: 'Still to come', status: 'planned', detail: 'AI, race rules, menus, Enhanced physics' },
+  // docs/releases/v1.0.0.md
+  { area: 'Assetto Corsa 1.16', status: 'done', detail: 'v1.0: 2,389 proof cases in 14 areas, every one identical to the game' },
+  // docs/releases/v1.0.0.md, "What's in it"
+  { area: 'Physics and sound', status: 'done', detail: 'Every car and track plain AC loads, contacts, damage, AC’s own sound banks' },
+  { area: 'Renderer', status: 'done', detail: 'AC’s Direct3D 11 renderer and YEBIS post-processing, every filter AC ships' },
+  { area: 'Racing and modes', status: 'done', detail: 'AI drivers, race rules, pit stops, replays, every game mode' },
+  { area: 'Launcher, HUD and apps', status: 'done', detail: 'AC’s own launcher and menus, its apps and Python apps' },
+  // docs/releases/v1.0.0.md ("Online"); v1.1.6.md (AssettoServer with --csp)
+  { area: 'Online', status: 'done', detail: 'Joins Assetto Corsa servers; with --csp, AssettoServer too (v1.1.6)' },
+  // docs/releases/v1.1.6.md
+  { area: 'Your own cars and tracks', status: 'done', detail: 'Add a folder or a zip in the launcher or the browser (v1.1.6)' },
+  // docs/releases/v1.0.0.md ("Browser build", known gaps); v1.1.1-v1.1.4.md (browser fixes)
+  { area: 'Browser', status: 'mostly', detail: 'The launcher, renderer, HUD and sound in a tab; no post-processing' },
+  // docs/releases/v1.1.0.md to v1.1.6.md
+  { area: 'Custom Shaders Patch', status: 'progress', detail: '--csp: extended car data, CSP servers; its own physics core is experimental' },
+  // docs/releases/v1.1.6.md ("Linux: coming"); docs/platforms.md
+  { area: 'Linux', status: 'coming', detail: 'Runs on a real Linux PC; the first release waits for a tester’s results' },
+  // docs/platform_differences.md ("macOS is not built yet")
+  { area: 'macOS', status: 'planned', detail: 'After Linux' },
 ];

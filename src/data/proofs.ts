@@ -14,6 +14,8 @@ export const PROOF_ROWS: ProofRow[] = [
   { what: 'sound', count: '16,700,000', unit: 'FMOD calls', result: 'identical' },
   { what: 'renderer', count: '70+', unit: 'frames', result: 'identical pixels' },
   { what: 'sinf / powf', count: '4,294,967,296', unit: 'inputs', result: 'identical' },
+  // rustyAC docs/releases/v1.0.0.md: the full proof run on the release candidate
+  { what: 'v1.0 full run', count: '2,389', unit: 'cases', result: 'identical' },
 ];
 
 export const PROOF_FOOTNOTE =
