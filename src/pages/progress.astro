@@ -7,6 +7,8 @@ import { LATER, PHASES, PROGRESS_NOTE, STATUS_TEXT, reportUrl } from '../data/ro
 
 const { all } = await getReleases();
 const released = new Set(all.map((r) => r.tag));
+// tags whose release build failed, so they have no GitHub release (v1.1.5 failed as v1.1.6 first did)
+const TAGGED_ONLY = new Set(['v0.29.0', 'v1.1.5']);
 
 const description =
   'The rustyAC roadmap: from one car on one track to the whole of Assetto Corsa 1.16 (done), then Custom Shaders Patch support, what is in progress and what is planned, plus every release.';
@@ -41,7 +43,8 @@ const TOC = [
         <ul class="tasks">
           {phase.tasks.map((task) => {
             // a report is linked once its version is out, so nothing points at a file that is not pushed yet
-            const out = !task.version || released.has(task.version);
+            const tagged = !!task.version && TAGGED_ONLY.has(task.version);
+            const out = !task.version || released.has(task.version) || tagged;
             return (
               <li class="task">
                 <span class={`pill pill--${task.status} task__status`}>{STATUS_TEXT[task.status]}</span>
@@ -51,7 +54,8 @@ const TOC = [
                 </div>
                 <p class="task__meta mono">
                   {task.version && <span>{task.version}</span>}
-                  {task.version && !out && <span class="muted">not released yet</span>}
+                  {tagged && <span class="muted">tagged, no download</span>}
+                  {!out && <span class="muted">not released yet</span>}
                   {task.report && out && (
                     <a href={reportUrl(task.report)} rel="noopener">
                       report

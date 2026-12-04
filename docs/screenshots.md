@@ -45,7 +45,8 @@ makes them from `assets-src/media/screenshots/*.png` and leaves the PNGs and the
 | `gallery_488_gt3_laguna_seca.webp` | `gallery_488_gt3_laguna_seca.png` | `/compatibility` |
 | `gallery_heavy_clouds.webp`, `gallery_night_lights.webp` | the PNGs of the same name | covers of devlog drafts (not built while they are drafts) |
 | `gallery_crash_damage.webp`, `gallery_f40_monza.webp` | the PNGs of the same name | not used yet |
-| `web_spa.webp` | rustyAC `docs/port/web_spa.png` (1024×576; the copy in `assets-src/screenshots/`) | `/play`; cover of a devlog draft |
+| `web_spa.webp` | rustyAC `docs/port/web_spa.png` (1024×576; the copy in `assets-src/screenshots/`) | cover of a devlog draft |
+| `web_laguna_full.webp` | `assets-src/screenshots/web_laguna_full.png` (1280×720): the browser build v1.1.6 in Full mode with the preview pack, the F2004 at Laguna Seca, taken by Chrome through Playwright | `/play` |
 
 Pages show them through `src/components/ImageFigure.astro` (AVIF and WebP at 640 to 2560 px wide,
 lazy). The build deletes the source files from `dist/` when no page links to them.

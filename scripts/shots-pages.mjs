@@ -304,12 +304,13 @@ if (PAGES.some((target) => target.name === 'play')) {
     await page.waitForTimeout(500);
     console.log(`  reached "Open your Assetto Corsa folder"; the page says: ${version}`);
     console.log(`  secure context: ${secure}; folder picker there: ${picker}`);
-    // The page looks for an optional preview pack next to itself. There is none on this site, so that
-    // one request answers 404, and Chromium prints a line for it. It is the only one allowed.
-    const expected404 = notFound.filter((line) => line.endsWith('/play/app/preview/manifest.json'));
+    // The page looks for an optional preview pack next to itself, and for the server list that only the
+    // live server has (/net/x/servers.json). Neither is here, so those two answer 404, and Chromium prints
+    // a line for each. They are the only ones allowed.
+    const expected404 = notFound.filter((line) => line.endsWith('/play/app/preview/manifest.json') || line.endsWith('/net/x/servers.json'));
     const other404 = notFound.filter((line) => !expected404.includes(line));
     const realErrors = errors.filter((text) => !(expected404.length > 0 && /Failed to load resource.*404/.test(text)));
-    console.log(`  requests that failed: ${notFound.length ? notFound.join(', ') : 'none'}${expected404.length ? ' (the optional preview pack, expected)' : ''}`);
+    console.log(`  requests that failed: ${notFound.length ? notFound.join(', ') : 'none'}${expected404.length ? ' (the optional preview pack and the live server list, expected)' : ''}`);
     console.log(`  console errors from the page's own code: ${realErrors.length ? realErrors.join(' | ') : 'none'}`);
     if (realErrors.length > 0 || other404.length > 0) fail('the preview logged an error or a request failed');
     const shot = await page.screenshot({ fullPage: true });

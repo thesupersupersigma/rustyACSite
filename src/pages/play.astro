@@ -6,7 +6,9 @@ import { readFile } from 'node:fs/promises';
 import Page from '../layouts/Page.astro';
 import Icon from '../components/Icon.astro';
 import ImageFigure from '../components/ImageFigure.astro';
-import webSpa from '../assets/screenshots/web_spa.webp';
+// a Full-mode frame of the browser build v1.1.6 with the preview pack (AC's F2004 at Laguna Seca), taken by
+// the page checks' browser (Playwright, Chrome); docs/screenshots.md
+import webFull from '../assets/screenshots/web_laguna_full.webp';
 import { LINKS } from '../lib/site';
 import { getLatestRelease } from '../lib/release';
 
@@ -84,9 +86,9 @@ const CONTROLS: [string, string, string][] = [
   </section>
 
   <ImageFigure
-    src={webSpa}
-    alt="The browser preview: a Ferrari F2004 seen from behind on the track at Spa, with the lap time, gear, speed and revs on the display"
-    caption="The preview in Chrome: the F2004 at Spa, at about 60 frames and 333 physics steps a second."
+    src={webFull}
+    alt="The browser build in Full mode: a Ferrari F2004 seen from behind on the straight at Laguna Seca, drawn by Assetto Corsa's own renderer"
+    caption="The browser build in Chrome, in Full mode: Assetto Corsa's renderer drawing the F2004 at Laguna Seca."
     sizes="(min-width: 1184px) 856px, (min-width: 1024px) calc(100vw - 328px), (min-width: 640px) calc(100vw - 48px), calc(100vw - 32px)"
   />
 

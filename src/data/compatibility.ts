@@ -81,30 +81,19 @@ export const LOADED_TRACKS: TrackEntry[] = [
   { folder: 'vhe_interlagos', layouts: ['gp', 'norm'], note: 'a mod' },
 ];
 
-export interface RefusedTrack {
-  entry: string;
-  kind: 'not-installed' | 'csp';
-}
-
-// docs/port/tracks.md, sections 3 and 6
-export const REFUSED_TRACKS: RefusedTrack[] = [
-  { entry: 'ks_barcelona / layout_gp', kind: 'not-installed' },
-  { entry: 'ks_barcelona / layout_moto', kind: 'not-installed' },
-  { entry: 'ks_barcelona / layout_moto_fa_2026', kind: 'not-installed' },
-  { entry: 'ks_brands_hatch / gp', kind: 'not-installed' },
-  { entry: 'ks_brands_hatch / indy', kind: 'not-installed' },
-  { entry: 'ks_red_bull_ring / layout_gp_fa_2026', kind: 'csp' },
-  { entry: 'ks_silverstone / gp_fa_2026', kind: 'csp' },
-  { entry: 'montreal / montreal_fa_2026', kind: 'csp' },
-  { entry: 'monza / monza_fa_2026', kind: 'csp' },
-  { entry: 'spa / spa_fa_2026', kind: 'csp' },
+// docs/port/tracks.md, sections 3 and 6. The other refused layouts are the CSP_EXTRA.layouts made for
+// CSP: like the CSP cars, they are counted, never named.
+export const REFUSED_TRACKS: string[] = [
+  'ks_barcelona / layout_gp',
+  'ks_barcelona / layout_moto',
+  'ks_brands_hatch / gp',
+  'ks_brands_hatch / indy',
 ];
 
-export const REFUSED_TRACK_REASON: Record<RefusedTrack['kind'], string> = {
-  'not-installed': 'Not installed: only the menu entry of a track that is not owned is there.',
-  // docs/csp/port_c3.md: these load with --csp since v1.1.0
-  csp: 'Made for Custom Shaders Patch: plain Assetto Corsa cannot read its surfaces file either. Loads with --csp since v1.1.0.',
-};
+export const NOT_INSTALLED_REASON = 'Not installed: only the menu entry of a track that is not owned is there.';
+// docs/csp/port_c3.md: these load with --csp since v1.1.0
+export const CSP_LAYOUTS_REASON =
+  'Made for Custom Shaders Patch: plain Assetto Corsa cannot read them either. They load with --csp since v1.1.0.';
 
 // docs/port/tracks.md, section 1: "13 of your tracks have loose objects (282 in all ...)"
 export const LOOSE_OBJECTS = { tracks: 13, objects: 282 };

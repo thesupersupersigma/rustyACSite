@@ -12,7 +12,8 @@ import {
   LOOSE_OBJECTS,
   REFUSED_CARS,
   REFUSED_TRACKS,
-  REFUSED_TRACK_REASON,
+  NOT_INSTALLED_REASON,
+  CSP_LAYOUTS_REASON,
   TRACKS,
   TRACK_LIMITS,
 } from '../data/compatibility';
@@ -157,13 +158,17 @@ const TOC = [
       </thead>
       <tbody>
         {
-          REFUSED_TRACKS.map((track) => (
+          REFUSED_TRACKS.map((entry) => (
             <tr>
-              <td class="mono">{track.entry}</td>
-              <td>{REFUSED_TRACK_REASON[track.kind]}</td>
+              <td class="mono">{entry}</td>
+              <td>{NOT_INSTALLED_REASON}</td>
             </tr>
           ))
         }
+        <tr>
+          <td>{CSP_EXTRA.layouts} more layouts with CSP</td>
+          <td>{CSP_LAYOUTS_REASON}</td>
+        </tr>
       </tbody>
     </table>
   </div>
