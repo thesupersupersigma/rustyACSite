@@ -2,7 +2,7 @@
 ---
 title: "Vanilla is done: rustyAC 1.0, and what's next"
 date: 2026-12-03
-summary: rustyAC 1.0 is all of Assetto Corsa 1.16, rewritten in Rust and proven against the game in 2,389 cases. Since then, the first pieces of Custom Shaders Patch support, browser fixes, and a Linux build on the way.
+summary: rustyAC 1.0 is all of Assetto Corsa 1.16, rewritten in Rust and proven against the game in 2,389 cases. Since then, the first pieces of Custom Shaders Patch support, browser fixes, and a native Linux build.
 draft: true
 cover: hero_burnout
 coverAlt: A Ferrari F2004 spinning its rear wheels under the start gantry at Spa, drawn by rustyAC
@@ -63,8 +63,12 @@ By the plan's own estimate in work sessions, CSP is about 63 % done. It ships in
 
 ## Linux
 
-A native Linux build is coming. It runs on a real Linux PC, with the physics giving the same bits as on Windows, and the first release waits for a tester's results. macOS is planned after it. What differs between the builds is listed in [platform_differences.md](https://github.com/thesupersupersigma/rustyAC/blob/master/docs/platform_differences.md).
+rustyAC runs natively on Linux since v1.1.7: a 64-bit build you can get from the [download page](/download). It needs glibc 2.35 or newer (Ubuntu 22.04, Debian 12, Mint 21, Fedora 36 and up), Vulkan drivers and WebKitGTK 4.1. Unpack it and run `./rustyac-launcher`; `HOW_TO_RUN.txt` inside lists the packages for each distribution. No Assetto Corsa file comes with it: it reads your own, and finds a Steam install under Proton by itself.
 
-<!-- docs/releases/v1.1.6.md ("Linux: coming"); docs/platforms.md section 1 and 4; docs/platform_differences.md -->
+It has the physics, giving the same bits as on Windows, the AI, the renderer on Vulkan, sound, the HUD and menus, the launcher with AC's own controls window, replays, online play, shared memory for telemetry tools, and wheels with force feedback and pads. A tester ran it on a real PC, on CachyOS with a G29 wheel.
+
+Not in it yet: the YEBIS post-processing, Python apps, VR, TrackIR, Steam achievements and CSP. macOS is planned after Linux. What differs between the builds is listed in [platform_differences.md](https://github.com/thesupersupersigma/rustyAC/blob/master/docs/platform_differences.md).
+
+<!-- docs/releases/v1.1.7.md ("Linux", "Known gaps"); docs/platforms.md section 1 and 4; docs/platform_differences.md -->
 
 As always: try it, and tell us what broke on the [Discord](https://discord.gg/trvtVNWzaf).
