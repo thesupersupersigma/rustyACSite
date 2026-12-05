@@ -1,9 +1,8 @@
-<!-- DRAFT written by Claude Code from the reports; rewrite before publishing -->
 ---
 title: "Vanilla is done: rustyAC 1.0, and what's next"
-date: 2026-12-03
+date: 2026-12-05
 summary: rustyAC 1.0 is all of Assetto Corsa 1.16, rewritten in Rust and proven against the game in 2,389 cases. Since then, the first pieces of Custom Shaders Patch support, browser fixes, and a native Linux build.
-draft: true
+draft: false
 cover: hero_burnout
 coverAlt: A Ferrari F2004 spinning its rear wheels under the start gantry at Spa, drawn by rustyAC
 ---
@@ -39,14 +38,18 @@ Some gaps are left, and they are rare: a b&w and sepia detail at an extreme repl
 
 ## Since 1.0
 
-The releases since, v1.1.0 to v1.1.6, brought:
+The releases since, v1.1.0 to v1.1.7, brought:
 
 - **Custom Shaders Patch, the first pieces.** `--csp` switches CSP mode on. With it, 15 more mod cars and 6 more track layouts that need CSP's extended data load. CSP's air density matches CSP's own, bit for bit. rustyAC also joins AssettoServer's CSP servers the way CSP does, byte for byte, with the server's AI traffic.
 - **The browser build got faster and steadier.** The Full renderer runs about 40 % faster, and a memory leak that made Chrome's GPU process grow to 8-15 GB on Spa is gone: it now stays at 1.5-2.9 GB.
 - **Your own cars and tracks.** The launcher and the browser take a folder or a zip of extra cars and tracks.
 - **No Visual C++ runtime to install** any more.
+- **Assetto Corsa's controls window.** In the launcher, on Windows and Linux, Options, Controls is now AC's own page: bind by clicking a box and moving the control, invert, degrees of rotation, the force-feedback settings and the calibration wizard.
+- **H-pattern shifters**, set up in `controls.ini [SHIFTER]` as in AC.
+- **Force feedback as AC sends it.** There is no 30 % cap any more, the wheel is damped as in AC, and AC's force post-processor is in. Every force was checked against AC's own code.
+- **The automatic clutch works as in AC.** With the aid on, your clutch control does nothing, because the aid overwrites it. Start with `--clutch-override` to get the old way back, where a held clutch key or pedal takes over.
 
-<!-- docs/releases/v1.1.0.md (15 cars, 6 layouts), v1.1.1.md (air density, about 40 % faster), v1.1.4.md (8-15 GB, 1.5-2.9 GB), v1.1.5.md (no VC++ runtime), v1.1.6.md (imports, AssettoServer) -->
+<!-- docs/releases/v1.1.0.md (15 cars, 6 layouts), v1.1.1.md (air density, about 40 % faster), v1.1.4.md (8-15 GB, 1.5-2.9 GB), v1.1.5.md (no VC++ runtime), v1.1.6.md (imports, AssettoServer), v1.1.7.md (controls window, shifters, force feedback, automatic clutch) -->
 
 ## What's next: CSP
 
@@ -57,9 +60,9 @@ Custom Shaders Patch changes Assetto Corsa itself, and it is the next big job. T
 3. **AssettoServer and traffic.** Joining works; the Steam ticket, CSP's server messages, server scripts and weather are next.
 4. **The look and the rest.** Weather and real night, lights and materials, rain, deformable damage, particles, sound and Lua apps.
 
-By the plan's own estimate in work sessions, CSP is about 63 % done. It ships in pieces as 1.x releases, and when it is finished, that is rustyAC 2.0. The same rule holds as for the plain game: each part is checked against CSP itself, running inside the proof tool.
+By the plan's own estimate in work sessions, CSP is about 66 % done. It ships in pieces as 1.x releases, and when it is finished, that is rustyAC 2.0. The same rule holds as for the plain game: each part is checked against CSP itself, running inside the proof tool.
 
-<!-- brainstorm.md, Roadmap and "CSP progress" (~63 %); docs/releases/v1.1.5.md and v1.1.6.md (--csp-core) -->
+<!-- brainstorm.md, Roadmap and "CSP progress" (~66 %, 2026-12-04); docs/releases/v1.1.5.md and v1.1.6.md (--csp-core) -->
 
 ## Linux
 
