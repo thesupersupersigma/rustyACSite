@@ -71,7 +71,7 @@ const OPTIONS: [string, string][] = [
   ['--track <name>', 'Drive on a track: its folder name, its name in the menu, or a part of either (--track laguna). Without it you get an endless flat road.'],
   ['--layout <name>', 'Which layout of a track that has several (--track ks_nurburgring --layout layout_sprint_a).'],
   ['--list-tracks', 'Lists every track and layout of your game, and which ones cannot be driven and why.'],
-  ['--car <name>', "Another car, by its folder name under content\\cars (--car ks_ferrari_488_gt3), or the path of a car's folder."],
+  ['--car <name>', "Another car, by its folder name under content\\cars, or content/cars on Linux (--car ks_ferrari_488_gt3), or the path of a car's folder."],
   ['--windowed', 'A window instead of borderless full screen.'],
   ['--camera <view>', "The view to start on: chase, chase2, bonnet, bumper, dash, cockpit, or car0 for the car's first own camera."],
   ['--graphics max', 'Built-in video settings at the highest values Assetto Corsa\u2019s launcher offers, instead of your own video settings. --graphics low is the other end.'],
@@ -163,42 +163,75 @@ const OPTIONS: [string, string][] = [
     />
   </section>
 
+  {
+    latest.tag === 'v1.1.7' && (
+      <>
+        <h2 id="known">Known problems in v1.1.7</h2>
+        <!-- rustyAC-web docs/releases/v1.1.8.md (a draft: B1 and B2); issues #4 and #5 -->
+        <ul>
+          <li>
+            <strong>Linux, Assetto Corsa installed by Steam: the launcher opens, but Start does nothing.</strong> The
+            launcher asks for some of its page files in upper case, and Steam’s Linux files are in lower case
+            (<a href={`${LINKS.github}/issues/5`} rel="noopener">issue #5</a>). For now, drive from a terminal:
+            <code>./rustyac --car &lt;car folder&gt; --track &lt;track folder&gt;</code>.
+          </li>
+          <li>
+            <strong>Windows: the track and the cars are black under a working HUD</strong> when the post-processing
+            filter you chose is a custom one that leaves out parts of the default filter
+            (<a href={`${LINKS.github}/issues/4`} rel="noopener">issue #4</a>). That is one cause found; it is not
+            confirmed for every case. For now, choose the default post-processing filter in the launcher’s video
+            options.
+          </li>
+        </ul>
+        <p>The next release fixes both.</p>
+      </>
+    )
+  }
+
   <h2 id="need">What you need</h2>
-  <!-- rustyAC packaging/HOW_TO_RUN.txt, section 1 "What you need" -->
+  <!-- rustyAC packaging/HOW_TO_RUN.txt and HOW_TO_RUN_LINUX.txt, section 1 "What you need"; docs/platform_differences.md -->
   <ul>
-    <li><strong>Windows 10 or 11, 64-bit</strong>, with a graphics card that does Direct3D 11.</li>
     <li>
-      <strong>Your own Assetto Corsa install.</strong> The tracks, the car models, the car data and the sound are read
-      from your own game. rustyAC finds it by itself in Steam's usual place and in every other Steam library. If yours
-      is somewhere else, set <code>AC_ROOT</code> to its folder (the one with <code>content</code> and
-      <code>system</code> in it). Nothing is written into the game's folder.
+      <strong>On Windows: Windows 10 or 11, 64-bit</strong>, with a graphics card that does Direct3D 11. rustyAC can
+      use the Visual C++ 2013 runtime (<code>MSVCR120.dll</code>) for the game's own maths functions; Assetto Corsa
+      installs that, so you most likely have it. Without it rustyAC uses its own copy of those functions, which gives
+      the same results bit for bit on any processor since about 2013.
     </li>
     <li>
-      <strong>Nothing to install.</strong> rustyAC is one program in a zip. It can use the Visual C++ 2013 runtime
-      (<code>MSVCR120.dll</code>) for the game's own maths functions; Assetto Corsa installs that, so you most likely
-      have it. Without it rustyAC uses its own copy of those functions, which gives the same results bit for bit on any
-      processor since about 2013.
+      <strong>On Linux: a 64-bit PC with glibc 2.35 or newer</strong> (Ubuntu 22.04, Debian 12, Mint 21, Fedora 36
+      and up), Vulkan drivers for your graphics card and WebKitGTK 4.1 for the launcher. <code>HOW_TO_RUN.txt</code>
+      in the download lists the packages for each distribution.
+    </li>
+    <li>
+      <strong>Your own Assetto Corsa install</strong>, on both. The tracks, the car models, the car data and the sound
+      are read from your own game. rustyAC finds a Steam install by itself, in Steam's usual place and in every other
+      Steam library (on Linux, one under Proton); on Linux the launcher otherwise asks for the game's folder or a zip
+      of it. If yours is somewhere else, set <code>AC_ROOT</code> to its folder (the one with <code>content</code> and
+      <code>system</code> in it). Nothing is written into the game's folder.
     </li>
   </ul>
   <pre><code>set AC_ROOT=D:\Games\assettocorsa               (in cmd)
-$env:AC_ROOT = "D:\Games\assettocorsa"          (in PowerShell)</code></pre>
+$env:AC_ROOT = "D:\Games\assettocorsa"          (in PowerShell)
+export AC_ROOT=~/Games/assettocorsa             (in a Linux shell)</code></pre>
 
   <h2 id="first-run">First run</h2>
-  <!-- HOW_TO_RUN.txt, section 2 "Commands" (and rustyac-launcher.exe); docs/releases/v1.0.0.md ("not Program Files"); the default car and road: crates/rustyac-game/src/cli.rs -->
+  <!-- HOW_TO_RUN.txt and HOW_TO_RUN_LINUX.txt, section 2 (rustyac-launcher); docs/releases/v1.0.0.md ("not Program Files"); the default car and road: crates/rustyac-game/src/cli.rs -->
   <ol>
     <li>
-      Unzip the download somewhere you can write to (not <code>Program Files</code>). <code>HOW_TO_RUN.txt</code> in it
-      is the full guide.
+      Unpack the download somewhere you can write to: the zip on Windows (not in <code>Program Files</code>), the
+      tar.gz on Linux. <code>HOW_TO_RUN.txt</code> in it is the full guide.
     </li>
     <li>
-      The easy way: run <code>rustyac-launcher.exe</code>. It is Assetto Corsa’s own launcher, with your game’s
-      theme: pick a car, a track and a session, then Start. The rest of this list is the command line.
+      The easy way: run <code>rustyac-launcher.exe</code> on Windows, <code>./rustyac-launcher</code> on Linux. It is
+      Assetto Corsa’s own launcher, with your game’s theme: pick a car, a track and a session, then Start. The rest of
+      this list is the command line.
     </li>
-    <li>Open a console (cmd or PowerShell) in that folder.</li>
+    <li>Open a console in that folder: cmd or PowerShell on Windows, a terminal on Linux.</li>
     <li>
-      Run <code>rustyac.exe</code>. It starts the Ferrari F2004 on an endless flat road, full screen. To drive on a
-      track in a window instead:
-      <pre><code>rustyac.exe --track spa --windowed</code></pre>
+      Run <code>rustyac.exe</code> on Windows, <code>./rustyac</code> on Linux. It starts the Ferrari F2004 on an
+      endless flat road, full screen. To drive on a track in a window instead:
+      <pre><code>rustyac.exe --track spa --windowed             (Windows)
+./rustyac --track spa --windowed               (Linux)</code></pre>
     </li>
     <li>
       Drive with the keyboard or an Xbox pad (the keys are below). For a wheel, pedals or a shifter, open Options,
@@ -208,7 +241,7 @@ $env:AC_ROOT = "D:\Games\assettocorsa"          (in PowerShell)</code></pre>
     <li>Press <kbd>Esc</kbd> to quit.</li>
   </ol>
   <p>
-    The first run writes <code>rustyac_controls.ini</code> next to <code>rustyac.exe</code> with the bindings it found
+    The first run writes <code>rustyac_controls.ini</code> next to the program with the bindings it found
     (your Assetto Corsa bindings if there are any). That file is yours to edit. Once the launcher’s controls window
     has saved its own <code>controls.ini</code>, a drive uses the newer of the two and says which in its log.
   </p>
@@ -222,21 +255,8 @@ $env:AC_ROOT = "D:\Games\assettocorsa"          (in PowerShell)</code></pre>
 
   <h2 id="linux">On Linux</h2>
   <!-- docs/releases/v1.1.7.md ("Linux"); packaging/HOW_TO_RUN_LINUX.txt, sections 1 and 2 -->
-  <ul>
-    <li>
-      <strong>A 64-bit PC with glibc 2.35 or newer</strong> (Ubuntu 22.04, Debian 12, Mint 21, Fedora 36 and up),
-      Vulkan drivers for your graphics card and WebKitGTK 4.1 for the launcher.
-    </li>
-    <li>
-      <strong>Your own Assetto Corsa files.</strong> A Steam install under Proton is found by itself; otherwise the
-      launcher asks for the game’s folder or a zip of it.
-    </li>
-  </ul>
   {!latest.linux && <p>The Linux download shows up at the top of this page once the release that has it is out on GitHub.</p>}
-  <ol>
-    <li>Unpack the tar.gz somewhere you can write to. <code>HOW_TO_RUN.txt</code> in it lists the packages for each distribution.</li>
-    <li>Run <code>./rustyac-launcher</code>, pick a car, a track and a session, then Drive. <code>./rustyac --help</code> lists the options for the game on its own.</li>
-  </ol>
+  <p>What it needs is <a href="#need">above</a>, and so is <a href="#first-run">the first run</a>.</p>
   <p>
     It has the physics, the AI, the renderer on Vulkan, the sound, the HUD and menus, replays, online play and wheels
     with force feedback. Not yet: post-processing (YEBIS), Python apps, VR, TrackIR, Steam achievements and CSP.
@@ -289,8 +309,8 @@ $env:AC_ROOT = "D:\Games\assettocorsa"          (in PowerShell)</code></pre>
 
   <h2 id="options">Common options</h2>
   <p>
-    Options go after <code>rustyac.exe</code> on the command line. <code>rustyac.exe --help</code> prints all of
-    them.
+    Options go after <code>rustyac.exe</code> (<code>./rustyac</code> on Linux) on the command line.
+    <code>--help</code> prints all of them.
   </p>
   <div class="table-wrap">
     <table>
