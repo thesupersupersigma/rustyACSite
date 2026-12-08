@@ -21,7 +21,7 @@ const version = existsSync('public/play/app/index.html')
 const available = version !== '';
 
 const description =
-  "Try rustyAC in your browser: the same physics compiled to WebAssembly, bit-exact with the desktop build. You open your own Assetto Corsa folder; nothing is uploaded.";
+  "Try rustyAC in your browser: the same physics compiled to WebAssembly, bit-exact with the desktop build. A set of cars and tracks is ready on the page: nothing to own, install or upload.";
 
 const TOC = [
   { id: 'what', label: 'What it is' },
@@ -63,13 +63,12 @@ const CONTROLS: [string, string, string][] = [
               Launch the preview
               <Icon name="arrow" />
             </a>
-            <p class="mono muted launch__meta">rustyAC {version} · Chrome or Edge · your own Assetto Corsa folder</p>
+            <p class="mono muted launch__meta">rustyAC {version} · Chrome or Edge · cars and tracks ready, or your own folder</p>
           </div>
           <div class="launch__phone">
             <p class="launch__title">Open this on a computer.</p>
             <p class="muted">
-              The preview needs a keyboard or a gamepad, and the Assetto Corsa folder on your computer. It does not
-              run on a phone.
+              The preview needs a computer with a keyboard or a gamepad. It does not run on a phone.
             </p>
           </div>
         </>
@@ -125,8 +124,8 @@ const CONTROLS: [string, string, string][] = [
   <ul>
     <li><strong>Chrome or Edge on a computer.</strong> It was tested in Chrome only; other browsers were not tried.</li>
     <li>
-      <strong>Your own Assetto Corsa folder</strong>, the one with <code>content</code> and <code>system</code> in it
-      (<code>...\steamapps\common\assettocorsa</code>). The site holds no Assetto Corsa file.
+      <strong>Nothing to own, install or upload.</strong> The preview opens with a set of cars and tracks ready to
+      drive.
     </li>
     <li>
       <strong>Enough memory for the track.</strong> A big track needs about 1 to 1.5 GB in the tab while it loads. A
@@ -134,22 +133,23 @@ const CONTROLS: [string, string, string][] = [
     </li>
   </ul>
   <p>
-    In the preview: open your folder, pick a car and a track, press <strong>Drive</strong>. The same cars and tracks
-    load as on the desktop (<a href="/compatibility">the list</a>).
+    In the preview: pick a car and a track, press <strong>Drive</strong>. To drive your own content, open your own
+    Assetto Corsa folder, the one with <code>content</code> and <code>system</code> in it
+    (<code>...\steamapps\common\assettocorsa</code>), or add cars and tracks from a folder or a zip. Those files stay
+    on your computer, and the same cars and tracks load as on the desktop (<a href="/compatibility">the list</a>).
   </p>
 
   <h2 id="privacy">Your files stay with you</h2>
   <!-- docs/web.md intro and its last paragraph; docs/port/web.md section 4.4 (the folder handle in IndexedDB); the preview's own app.js -->
   <ul>
     <li>
-      You pick your Assetto Corsa folder in the browser's own folder dialog. The page then reads the files it needs
-      straight from your disk, on your computer. <strong>Nothing is uploaded</strong> and nothing in the folder is
+      If you open your own Assetto Corsa folder, you pick it in the browser's own folder dialog. The page then reads
+      the files it needs straight from your disk, on your computer. <strong>Nothing is uploaded</strong> and nothing in the folder is
       changed.
     </li>
     <li>
       rustyac.com serves the preview's own files (the page, its script and style sheet, and the WebAssembly program)
-      and nothing else. It
-      never receives your game's files.
+      and the set of cars and tracks it opens with. It never receives your files.
     </li>
     <li>
       Your browser remembers <em>which folder</em> you picked, in its own storage for this site, so the next visit

@@ -19,7 +19,7 @@ const jsonLd = {
   name: 'rustyAC',
   url: SITE_URL,
   description,
-  operatingSystem: 'Windows, Linux',
+  operatingSystem: 'Windows, Linux, Web browser',
   applicationCategory: 'GameApplication',
   softwareVersion: release.tag.replace(/^v/, ''),
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
@@ -69,7 +69,10 @@ const proofHtml = PROOF_ROWS.map(
       <a class="btn" href="/play">Try in your browser</a>
       <a class="btn" href={LINKS.github} rel="noopener"><Icon name="github" />GitHub</a>
     </div>
-    <p class="hero__note muted">You need your own copy of Assetto Corsa. rustyAC ships no game files.</p>
+    <p class="hero__note muted">
+      Try it in a browser tab with nothing to own or install. The Windows and Linux builds read your own Assetto Corsa
+      install.
+    </p>
     <div class="hero__cue" aria-hidden="true"><span></span></div>
   </section>
 
@@ -136,7 +139,7 @@ const proofHtml = PROOF_ROWS.map(
         <p class="mono muted get__date">
           <time datetime={release.date}>{formatReleaseDate(release.date)}</time>
         </p>
-        <p class="muted">Windows 10 or 11, or Linux · your own Assetto Corsa install</p>
+        <p class="muted">Windows 10 or 11, or Linux · reads your own Assetto Corsa install</p>
         <div class="get__actions">
           <a class="btn btn--primary" href="/download"><Icon name="download" />Download</a>
           <a class="get__more" href={LINKS.releases} rel="noopener">All releases</a>
@@ -146,8 +149,8 @@ const proofHtml = PROOF_ROWS.map(
         <p class="eyebrow">Play</p>
         <h2 class="get__title">In your browser</h2>
         <p class="muted">
-          Try it in your browser: the same game compiled to WebAssembly, with AC's launcher, renderer and sound. You
-          open your own Assetto Corsa folder; nothing is uploaded. Chrome or Edge.
+          The same game compiled to WebAssembly, with a set of cars and tracks ready: nothing to own or install. Or
+          open your own Assetto Corsa folder. Chrome or Edge on a computer.
         </p>
         <div class="get__actions">
           <a class="btn" href="/play">Try in your browser<Icon name="arrow" /></a>

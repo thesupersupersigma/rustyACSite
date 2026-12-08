@@ -36,8 +36,8 @@ export const FAQ: FaqGroup[] = [
         // LICENSING.md ("No Assetto Corsa files"); HOW_TO_RUN.txt, section 1
         id: 'legal',
         question: 'Is it legal?',
-        html: '<p>These are the facts; this is not legal advice. You need your own copy of Assetto Corsa to use rustyAC. rustyAC ships no game files: not the program, not its cars or tracks, not its sounds. It reads them from your own install, and it writes nothing into the game’s folder. rustyAC’s own code is open source.</p>',
-        text: 'These are the facts; this is not legal advice. You need your own copy of Assetto Corsa to use rustyAC. rustyAC ships no game files: not the program, not its cars or tracks, not its sounds. It reads them from your own install, and it writes nothing into the game’s folder. rustyAC’s own code is open source.',
+        html: '<p>These are the facts; this is not legal advice. The Windows and Linux downloads hold no game files: not the program, not its cars or tracks, not its sounds. They read them from your own Assetto Corsa install and write nothing into the game’s folder. The browser preview on this site comes with a set of cars and tracks ready to drive, or opens your own Assetto Corsa folder, whose files stay on your computer. rustyAC’s own code is open source.</p>',
+        text: 'These are the facts; this is not legal advice. The Windows and Linux downloads hold no game files: not the program, not its cars or tracks, not its sounds. They read them from your own Assetto Corsa install and write nothing into the game’s folder. The browser preview on this site comes with a set of cars and tracks ready to drive, or opens your own Assetto Corsa folder, whose files stay on your computer. rustyAC’s own code is open source.',
       },
       {
         // docs/port/sctm.md, section 4 ("Rust never contracts or reorders float operations on its own"); docs/port/web.md (the same crates as WebAssembly)
@@ -68,8 +68,8 @@ export const FAQ: FaqGroup[] = [
         // HOW_TO_RUN.txt, section 1
         id: 'need-ac',
         question: 'Do I need Assetto Corsa?',
-        html: '<p>Yes. The tracks, the car models, the car data and the sound are all read from your own Assetto Corsa install. rustyAC finds it by itself in Steam’s usual place and in every other Steam library.</p>',
-        text: 'Yes. The tracks, the car models, the car data and the sound are all read from your own Assetto Corsa install. rustyAC finds it by itself in Steam’s usual place and in every other Steam library.',
+        html: `<p>For the Windows and Linux downloads, yes. The tracks, the car models, the car data and the sound are all read from your own Assetto Corsa install. rustyAC finds it by itself in Steam’s usual place and in every other Steam library. For the ${a('/play', 'browser preview')} on this site, no: it comes with a set of cars and tracks ready to drive, and you can open your own Assetto Corsa folder to drive your own.</p>`,
+        text: 'For the Windows and Linux downloads, yes. The tracks, the car models, the car data and the sound are all read from your own Assetto Corsa install. rustyAC finds it by itself in Steam’s usual place and in every other Steam library. For the browser preview on this site, no: it comes with a set of cars and tracks ready to drive, and you can open your own Assetto Corsa folder to drive your own.',
       },
       {
         // rustyAC docs/releases/v1.1.0.md to v1.1.6.md; docs/csp/plan.md
