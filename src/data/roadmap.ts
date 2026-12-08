@@ -309,8 +309,8 @@ export const PHASES: Phase[] = [
       { id: 'W6', title: 'AC’s controls window and shifters', detail: 'Assetto Corsa’s own controls window in the launcher on Windows and Linux, and H-pattern shifters.', status: 'done', version: 'v1.1.7' },
       // docs/releases/v1.1.7.md (F1, F2, R3); rustyAC docs/platforms.md 18-20
       { id: 'F1', title: 'Force feedback as AC', detail: 'AC’s force with no cap, its damper and post-processor, and its gyro and low-speed keys.', status: 'done', version: 'v1.1.7' },
-      // docs/releases/v1.1.7.md, Known gaps
-      { id: 'F3', title: 'Rev LEDs', detail: 'Logitech’s and Fanatec’s rev lights and display, as the game drives them.', status: 'planned' },
+      // docs/releases/v1.1.8.md ("Also since v1.1.7": Logitech's rev lights; Fanatec's are not in it)
+      { id: 'F3', title: 'Rev LEDs', detail: 'Logitech’s rev lights as the game drives them since v1.1.8; Fanatec’s rev lights and display next.', status: 'progress' },
     ],
   },
 ];
