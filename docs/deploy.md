@@ -143,6 +143,31 @@ must stay behind Cloudflare Access.
 
 ---
 
+## 3b. The video (task S6)
+
+The homepage's video is not in git and not in the image: it is a folder on tsss-server that Coolify
+mounts into the site's container, so a redeploy keeps it. Until the file is there the page shows the
+poster alone.
+
+1. **Once, in Coolify:** the rustyac.com app → **Persistent Storage** → **+ Add** → **Directory Mount**:
+   source `/storage/rustyac/media`, destination `/usr/share/nginx/html/media`. Save, then **Redeploy**.
+2. **Upload** (PowerShell on the Windows PC):
+   ```
+   ssh thesupersupersigma@10.0.0.140 "mkdir -p /storage/rustyac/media"
+   scp C:\Users\thesupersupersigma\Desktop\project5\rustyAC\ignored\video\readme\rustyac_readme_spa.mp4 thesupersupersigma@10.0.0.140:/storage/rustyac/media/
+   ssh thesupersupersigma@10.0.0.140 "chmod 755 /storage/rustyac/media && chmod 644 /storage/rustyac/media/*.mp4"
+   ```
+   The `chmod` matters: nginx in the container is another user, and Windows' `scp` can leave the file
+   readable by its owner only (a 403 then).
+
+**Check:** `curl.exe -sI https://rustyac.com/media/rustyac_readme_spa.mp4` gives `200`,
+`content-type: video/mp4`, about 38,600,000 bytes. The homepage's video then has its controls.
+
+A new copy gets a **new file name** (and `VIDEO` in `src/pages/index.astro` changes with it): `/media/`
+is cached for a month, by browsers and by Cloudflare.
+
+---
+
 ## 4. Google Search Console
 
 1. Go to https://search.google.com/search-console → **Add property → Domain** → `rustyac.com`.

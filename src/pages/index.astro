@@ -7,6 +7,11 @@ import { LINKS, SITE_URL } from '../lib/site';
 import { formatReleaseDate, getLatestRelease } from '../lib/release';
 import { STATUS_LABEL, STATUS_ROWS } from '../data/status';
 import { PROOF_FOOTNOTE, PROOF_ROWS } from '../data/proofs';
+import videoPoster from '../assets/screenshots/video_spa_poster.webp';
+
+// Not in git: Super copies it to tsss-server's /storage/rustyac/media/, which Coolify mounts at /media/
+// (docs/deploy.md, "The video"). A new copy gets a new file name, because /media/ is cached for a month.
+const VIDEO = '/media/rustyac_readme_spa.mp4';
 
 const release = await getLatestRelease();
 
@@ -77,6 +82,29 @@ const proofHtml = PROOF_ROWS.map(
   </section>
 
   <F2004Scene />
+
+  <section class="section wrap" id="video">
+    <div class="section-head">
+      <h2>See it race</h2>
+    </div>
+    <!-- until the file is on the server the poster stays, without controls that would do nothing -->
+    <video
+      class="video card"
+      controls
+      preload="metadata"
+      playsinline
+      poster={videoPoster.src}
+      width="1920"
+      height="1080"
+      aria-label="20 seconds of a GT3 race at Spa in rustyAC"
+    >
+      <source src={VIDEO} type="video/mp4" onerror="this.parentElement.removeAttribute('controls')" />
+    </video>
+    <p class="caption muted">
+      Twenty seconds of a race at Spa: a BMW Z4 GT3 among the AI cars, with Assetto Corsa's own apps on screen. The cars
+      and the track are Kunos's; everything else is rustyAC.
+    </p>
+  </section>
 
   <section class="section wrap" id="status">
     <div class="section-head">
@@ -347,6 +375,13 @@ const proofHtml = PROOF_ROWS.map(
 
   .proof__log :global(.proof__ok) {
     color: var(--text);
+  }
+
+  .video {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: #000;
   }
 
   .proof__note,
