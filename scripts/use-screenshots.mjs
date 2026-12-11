@@ -53,8 +53,8 @@ const AS_WEBP = [
   { file: 'gallery_night_lights.webp', width: 3840, height: 2160 },
   // the browser preview, a copy of rustyAC's docs/port/web_spa.png
   { file: 'web_spa.png', width: 1024, height: 576, from: path.join('assets-src', 'screenshots') },
-  // /play: a Full-mode frame of the browser build (v1.1.6, the preview pack: the F2004 at Laguna Seca),
-  // taken by Chrome through Playwright, the browser the page checks use (task S3)
+  // /play: a Full-mode frame of the browser build (the F2004 at Laguna Seca), taken by headless Chrome
+  // (rustyAC D2 Resume 4, web_laguna_full_v3.png)
   { file: 'web_laguna_full.png', width: 1280, height: 720, from: path.join('assets-src', 'screenshots') },
 ];
 const WEBP_QUALITY = 92;

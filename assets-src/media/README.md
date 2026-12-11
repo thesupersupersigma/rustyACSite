@@ -12,6 +12,11 @@ D2 captures (rustyAC v1.1.8, YEBIS on, after the camera exposure fix): 3840x2160
 sections below for those ten files describe the October PNGs they replaced. `gallery_night_lights` is
 dusk now (plain AC has no night), and the 488 GT3 picture is a pack of AI cars.
 
+**2026-12-11 (S6 Resume 1):** the ten are now D2 Resume 4's `*_v3.webp` (`--lead-in 4`, the exposure
+settled) and the six `renderer_core_*.png` are D2's `*_v2.png` (same poses, 2560x1440, after the exposure
+fix), each copied over the old file of the same name. Their commands are in rustyAC's
+`docs/media/README.md`; the sections below describe the October PNGs.
+
 All PNG, drawn at twice the size (8 samples per pixel) and averaged down. Every command starts with `target\release\rustyac.exe`.
 
 ### renderer_core_spa.png

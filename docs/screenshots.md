@@ -4,7 +4,10 @@ Every picture on the site that comes out of the game repo, where it is used, and
 
 **State on 2026-12-11 (task S6):** the hero, the share image's source and the eight gallery pictures are
 the D2 captures (rustyAC v1.1.8, after the camera exposure fix): 3840×2160 WebP, `og_burnout.webp`
-2400×1260. The six slider pictures are still the October ones.
+2400×1260. **S6 Resume 1 (same day):** those ten are the D2 Resume 4 captures (`--lead-in 4`, the
+exposure settled), the six slider pictures are the D2 `renderer_core_*_v2` ones (same poses, after the
+exposure fix), `web_laguna_full` is the D2 Resume 4 frame and the video's poster is frame 0 of
+`rustyac_site_spa_v3.mp4`. Each new source replaced the old one under the old name.
 
 **State on 2026-10-10:** the 2560×1440 recaptures (made with rustyAC v0.23.1) were already in
 `assets-src/media/screenshots/` when task 02 ran, so they are **in use**: the six slider pictures
@@ -51,8 +54,8 @@ alone.
 | `gallery_heavy_clouds.webp`, `gallery_night_lights.webp` (dusk) | the sources of the same name | covers of devlog drafts (not built while they are drafts) |
 | `gallery_crash_damage.webp`, `gallery_f40_monza.webp` | the sources of the same name | not used yet |
 | `web_spa.webp` | rustyAC `docs/port/web_spa.png` (1024×576; the copy in `assets-src/screenshots/`) | cover of a devlog draft |
-| `video_spa_poster.webp` | frame 4 s of `rustyac_readme_spa.mp4` (rustyAC `ignored/video/readme/`; frame 0 is still the bright exposure ramp): `ffmpeg -ss 4 -i rustyac_readme_spa.mp4 -frames:v 1 poster.png`, then WebP q82, 1920×1080 | the homepage video's poster |
-| `web_laguna_full.webp` | `assets-src/screenshots/web_laguna_full.png` (1280×720): the browser build v1.1.6 in Full mode with the preview pack, the F2004 at Laguna Seca, taken by Chrome through Playwright | `/play` |
+| `video_spa_poster.webp` | rustyAC `ignored/video/readme/rustyac_site_spa_v3_frame0.png` (frame 0 of the video: three GT3s under the bridge before Eau Rouge; bigger at 390 px than the `_tv` frame's pack at Raidillon), WebP q82 through sharp, 1920×1080 | the homepage video's poster |
+| `web_laguna_full.webp` | `assets-src/screenshots/web_laguna_full.png` (1280×720): the browser build (D2 Resume 4, rustyAC's `web_laguna_full_v3.png`) in Full mode with the install's files, the F2004 at Laguna Seca, taken by headless Chrome 20 s into the drive | `/play` |
 
 Pages show them through `src/components/ImageFigure.astro` (AVIF and WebP at 640 to 2560 px wide,
 lazy). The build deletes the source files from `dist/` when no page links to them.
