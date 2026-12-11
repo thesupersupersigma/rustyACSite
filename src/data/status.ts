@@ -1,5 +1,5 @@
 // "What works today" on the homepage. Edit this list to change the grid. Sources: rustyAC's
-// docs/releases/ (v1.0.0 to v1.1.8) and docs/platform_differences.md; every release task updates it.
+// docs/releases/ (v1.0.0 to v1.1.9) and docs/platform_differences.md; every release task updates it.
 export type Status = 'done' | 'mostly' | 'progress' | 'coming' | 'planned';
 
 export interface StatusRow {
@@ -19,9 +19,9 @@ export const STATUS_LABEL: Record<Status, string> = {
 export const STATUS_ROWS: StatusRow[] = [
   // docs/releases/v1.0.0.md
   { area: 'Assetto Corsa 1.16', status: 'done', detail: 'v1.0: 2,389 proof cases in 14 areas, every one identical to the game' },
-  // docs/releases/v1.0.0.md, "What's in it"
+  // docs/releases/v1.0.0.md, "What's in it"; v1.1.9.md (Renderer: each camera's exposure)
   { area: 'Physics and sound', status: 'done', detail: 'Every car and track plain AC loads, contacts, damage, AC’s own sound banks' },
-  { area: 'Renderer', status: 'done', detail: 'AC’s Direct3D 11 renderer and YEBIS post-processing, every filter AC ships' },
+  { area: 'Renderer', status: 'done', detail: 'AC’s Direct3D 11 renderer and YEBIS post-processing, every filter AC ships; each camera’s exposure as AC (v1.1.9)' },
   { area: 'Racing and modes', status: 'done', detail: 'AI drivers, race rules, pit stops, replays, every game mode' },
   { area: 'Launcher, HUD and apps', status: 'done', detail: 'AC’s own launcher and menus, its apps and Python apps' },
   // docs/releases/v1.0.0.md ("Online"); v1.1.6.md (AssettoServer with --csp)

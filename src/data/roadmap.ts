@@ -121,6 +121,10 @@ export const PHASES: Phase[] = [
       { id: '23', title: 'Anti-aliasing and motion blur', detail: 'MSAA, FXAA and motion blur.', status: 'done', version: 'v0.23.0', report: 'postfx.md' },
       // docs/port/yebis.md (528 cases); docs/releases/v1.0.0.md (all ten filters)
       { id: '23b', title: 'Post-processing (YEBIS)', detail: 'The game’s post-processing library, ported: all ten filters it ships at every video setting, 528 cases in the proof run.', status: 'done', version: 'v0.50.0', report: 'yebis.md' },
+      // rustyAC docs/releases/v1.1.9.md (D2: "What looks different now")
+      { id: 'D2', title: 'Cameras as the game', detail: 'Each camera’s exposure and depth of field as the game sets them (the cockpit was too bright before), the camera’s name on the driver banner, and videos with --video.', status: 'done', version: 'v1.1.9' },
+      // rustyAC docs/releases/v1.1.9.md (B3, A2)
+      { id: 'B3', title: 'Loose track objects and track skins', detail: 'Cones, tyre stacks and barriers drawn, and a track’s skin folders read from track_skins.ini.', status: 'done', version: 'v1.1.9' },
     ],
   },
   {
