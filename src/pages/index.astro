@@ -11,7 +11,7 @@ import videoPoster from '../assets/screenshots/video_spa_poster.webp';
 
 // Not in git: Super copies it to tsss-server's /storage/rustyac/media/, which Coolify mounts at /media/
 // (docs/deploy.md, "The video"). A new copy gets a new file name, because /media/ is cached for a month.
-const VIDEO = '/media/rustyac_readme_spa.mp4';
+const VIDEO = '/media/rustyac_site_spa_v3.mp4';
 
 const release = await getLatestRelease();
 
@@ -96,13 +96,13 @@ const proofHtml = PROOF_ROWS.map(
       poster={videoPoster.src}
       width="1920"
       height="1080"
-      aria-label="20 seconds of a GT3 race at Spa in rustyAC"
+      aria-label="35 seconds of the first lap of a GT3 race at Spa in rustyAC"
     >
       <source src={VIDEO} type="video/mp4" onerror="this.parentElement.removeAttribute('controls')" />
     </video>
     <p class="caption muted">
-      Twenty seconds of a race at Spa: a BMW Z4 GT3 among the AI cars, with Assetto Corsa's own apps on screen. The cars
-      and the track are Kunos's; everything else is rustyAC.
+      Lap 1 of a GT3 race at Spa, 35 seconds: down through Eau Rouge, up Raidillon and along to Les Combes, with nothing
+      on screen but the race. The cars and the track are Kunos's; the picture and the sound are rustyAC's own.
     </p>
   </section>
 

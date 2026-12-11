@@ -154,14 +154,17 @@ poster alone.
 2. **Upload** (PowerShell on the Windows PC):
    ```
    ssh thesupersupersigma@10.0.0.140 "mkdir -p /storage/rustyac/media"
-   scp C:\Users\thesupersupersigma\Desktop\project5\rustyAC\ignored\video\readme\rustyac_readme_spa.mp4 thesupersupersigma@10.0.0.140:/storage/rustyac/media/
+   scp C:\Users\thesupersupersigma\Desktop\project5\rustyAC\ignored\video\readme\rustyac_site_spa_v3.mp4 thesupersupersigma@10.0.0.140:/storage/rustyac/media/
    ssh thesupersupersigma@10.0.0.140 "chmod 755 /storage/rustyac/media && chmod 644 /storage/rustyac/media/*.mp4"
    ```
    The `chmod` matters: nginx in the container is another user, and Windows' `scp` can leave the file
-   readable by its owner only (a 403 then).
+   readable by its owner only (a 403 then). The file is `rustyac_site_spa_v3.mp4` (S6 Resume 1: 35 s,
+   1080p60, about 8 Mbit/s, lap 1 at Spa with no HUD); the S6 copy before it, `rustyac_readme_spa.mp4`,
+   is no longer used and can go once the new page is live:
+   `ssh thesupersupersigma@10.0.0.140 "rm -f /storage/rustyac/media/rustyac_readme_spa.mp4"`.
 
-**Check:** `curl.exe -sI https://rustyac.com/media/rustyac_readme_spa.mp4` gives `200`,
-`content-type: video/mp4`, about 38,600,000 bytes. The homepage's video then has its controls.
+**Check:** `curl.exe -sI https://rustyac.com/media/rustyac_site_spa_v3.mp4` gives `200`,
+`content-type: video/mp4`, `content-length: 34911192`. The homepage's video then has its controls.
 
 A new copy gets a **new file name** (and `VIDEO` in `src/pages/index.astro` changes with it): `/media/`
 is cached for a month, by browsers and by Cloudflare.
