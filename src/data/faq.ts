@@ -17,7 +17,7 @@ export interface FaqGroup {
   items: Faq[];
 }
 
-export const AI_DISCLAIMER = 'Much of the code is written with AI help (Claude), and every port is checked against the original game rather than trusted.';
+export const AI_DISCLAIMER = 'put ai disclaimer here';
 
 const a = (href: string, label: string) => `<a href="${href}"${href.startsWith('/') ? '' : ' rel="noopener"'}>${label}</a>`;
 
@@ -49,8 +49,8 @@ export const FAQ: FaqGroup[] = [
       {
         id: 'who',
         question: 'Who made it, and was AI used?',
-        html: `<p>rustyAC is made by thesupersupersigma as a hobby project. ${AI_DISCLAIMER}</p>`,
-        text: `rustyAC is made by thesupersupersigma as a hobby project. ${AI_DISCLAIMER}`,
+        html: `<p>${AI_DISCLAIMER}</p>`,
+        text: AI_DISCLAIMER,
       },
       {
         // README.md, "Contributing" and the Discord line
