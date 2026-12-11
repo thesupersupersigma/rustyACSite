@@ -5,7 +5,7 @@ date: 2026-10-11
 summary: While copying the game's maths library into Rust, we found it has two versions of its own functions and picks one by the processor. They do not agree.
 draft: true
 cover: gallery_night_lights
-coverAlt: A BMW 1M with its headlights on at Spa after sunset, drawn by rustyAC
+coverAlt: A BMW 1M with its lights on at Spa at dusk, drawn by rustyAC
 ---
 
 rustyAC is built on one stubborn idea: for the same inputs, give the same bits as the original game. It turns out the original game does not manage that itself. Run it on a 2012 processor and on a 2014 one, and the same drive can come out differently.

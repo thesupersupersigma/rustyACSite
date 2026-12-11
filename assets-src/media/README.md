@@ -6,6 +6,12 @@ How it was made, what was found in the sound banks and what is missing: `docs/si
 
 ## screenshots/
 
+**2026-12-11 (site task S6):** `hero_burnout`, `og_burnout` and the eight `gallery_*` pictures are now the
+D2 captures (rustyAC v1.1.8, YEBIS on, after the camera exposure fix): 3840x2160 WebP (`og_burnout.webp`
+2400x1260). Their commands are in rustyAC's `docs/media/README.md`, "The site's new pictures"; the
+sections below for those ten files describe the October PNGs they replaced. `gallery_night_lights` is
+dusk now (plain AC has no night), and the 488 GT3 picture is a pack of AI cars.
+
 All PNG, drawn at twice the size (8 samples per pixel) and averaged down. Every command starts with `target\release\rustyac.exe`.
 
 ### renderer_core_spa.png

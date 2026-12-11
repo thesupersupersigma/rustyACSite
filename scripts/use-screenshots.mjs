@@ -6,8 +6,9 @@
 //                                               share image (public/og/) is left alone
 //
 // Only the files the site uses are copied (the lists below), under the same names, into
-// src/assets/screenshots/. The slider pictures and the share image's source stay PNG; the hero and
-// gallery pictures are stored as WebP at quality 92, which keeps the repo small. Then
+// src/assets/screenshots/. The slider pictures stay PNG and the share image's source is copied as it is;
+// the hero and gallery pictures are stored as WebP at quality 92, at most 2560 px wide (the widest the
+// site shows), which keeps the repo small. Then
 // `npm run build` makes the AVIF/WebP sizes. See docs/screenshots.md.
 import sharp from 'sharp';
 import { spawnSync } from 'node:child_process';
@@ -32,23 +33,24 @@ const USED = [
   { file: 'renderer_core_monza_debug.png', width: 2560, height: 1440, pair: 'monza' },
   { file: 'renderer_core_laguna_seca.png', width: 2560, height: 1440, pair: 'laguna_seca' },
   { file: 'renderer_core_laguna_seca_debug.png', width: 2560, height: 1440, pair: 'laguna_seca' },
-  { file: 'og_burnout.png', width: 2400, height: 1260 },
+  { file: 'og_burnout.webp', width: 2400, height: 1260 },
 ];
 
 /**
- * Pictures stored as WebP (quality 92) instead of PNG. `from` names another source folder, relative
+ * Pictures stored as WebP (quality 92, at most 2560 px wide). The D2 captures (rustyAC v1.1.8) are
+ * 3840x2160 WebP. `from` names another source folder, relative
  * to the project, for the ones that are not in assets-src/media/screenshots/.
  */
 const AS_WEBP = [
-  { file: 'hero_burnout.png', width: 2560, height: 1440 },
-  { file: 'gallery_488_gt3_laguna_seca.png', width: 2560, height: 1440 },
-  { file: 'gallery_crash_damage.png', width: 2560, height: 1440 },
-  { file: 'gallery_f2004_cockpit.png', width: 2560, height: 1440 },
-  { file: 'gallery_f2004_spa_chase.png', width: 2560, height: 1440 },
-  { file: 'gallery_f2004_spa_trackside.png', width: 2560, height: 1440 },
-  { file: 'gallery_f40_monza.png', width: 2560, height: 1440 },
-  { file: 'gallery_heavy_clouds.png', width: 2560, height: 1440 },
-  { file: 'gallery_night_lights.png', width: 2560, height: 1440 },
+  { file: 'hero_burnout.webp', width: 3840, height: 2160 },
+  { file: 'gallery_488_gt3_laguna_seca.webp', width: 3840, height: 2160 },
+  { file: 'gallery_crash_damage.webp', width: 3840, height: 2160 },
+  { file: 'gallery_f2004_cockpit.webp', width: 3840, height: 2160 },
+  { file: 'gallery_f2004_spa_chase.webp', width: 3840, height: 2160 },
+  { file: 'gallery_f2004_spa_trackside.webp', width: 3840, height: 2160 },
+  { file: 'gallery_f40_monza.webp', width: 3840, height: 2160 },
+  { file: 'gallery_heavy_clouds.webp', width: 3840, height: 2160 },
+  { file: 'gallery_night_lights.webp', width: 3840, height: 2160 },
   // the browser preview, a copy of rustyAC's docs/port/web_spa.png
   { file: 'web_spa.png', width: 1024, height: 576, from: path.join('assets-src', 'screenshots') },
   // /play: a Full-mode frame of the browser build (v1.1.6, the preview pack: the F2004 at Laguna Seca),
@@ -83,7 +85,7 @@ for (const shot of AS_WEBP) {
   // a folder given on the command line wins; the list's own folder is the fallback
   const candidates = [path.join(from, shot.file), ...(shot.from ? [path.join(root, shot.from, shot.file)] : [])];
   const source = candidates.find((file) => existsSync(file));
-  const name = shot.file.replace(/.png$/, '.webp');
+  const name = shot.file.replace(/\.png$/, '.webp');
   if (!source) {
     console.log(`missing   ${shot.file} (the site keeps its current ${name})`);
     continue;
@@ -91,7 +93,7 @@ for (const shot of AS_WEBP) {
   const meta = await sharp(source).metadata();
   const size = `${meta.width}x${meta.height}`;
   const wanted = `${shot.width}x${shot.height}`;
-  const out = await sharp(source).webp({ quality: WEBP_QUALITY, effort: 6 }).toFile(path.join(to, name));
+  const out = await sharp(source).resize({ width: 2560, withoutEnlargement: true }).webp({ quality: WEBP_QUALITY, effort: 6 }).toFile(path.join(to, name));
   converted++;
   console.log(`webp q${WEBP_QUALITY}  ${name}  ${size}  ${(out.size / 1024).toFixed(0)} KB${size === wanted ? '' : `  (expected ${wanted})`}`);
 }

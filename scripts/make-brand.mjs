@@ -5,7 +5,7 @@
 //   node scripts/make-brand.mjs icons  also public/favicon.png and public/apple-touch-icon.png, from
 //                                      src/assets/logo-mark.png
 //
-// The share image prefers src/assets/screenshots/og_burnout.png (2400x1260: the car on the left, calm
+// The share image prefers src/assets/screenshots/og_burnout.webp (2400x1260: the car on the left, calm
 // tarmac along the bottom, where the wordmark goes) and falls back to the older
 // renderer_car_burnout.png with the wordmark on the left.
 //
@@ -23,7 +23,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const at = (p) => path.join(root, p);
 
 const MARK = at('src/assets/logo-mark.png');
-const SHOT_WIDE = at('src/assets/screenshots/og_burnout.png');
+const SHOT_WIDE = at('src/assets/screenshots/og_burnout.webp');
 const SHOT_OLD = at('src/assets/screenshots/renderer_car_burnout.png');
 const withIcons = process.argv.includes('icons');
 
@@ -142,7 +142,7 @@ if (existsSync(SHOT_WIDE)) {
     ])
     .webp({ quality: 84 })
     .toFile(at('public/og/rustyac-og.webp'));
-  console.log('share image written from og_burnout.png');
+  console.log('share image written from og_burnout.webp');
 } else {
   // The older 1152x648 screenshot: darkened toward the left, the mark, the wordmark and one line.
   const shade = Buffer.from(
