@@ -46,6 +46,7 @@ const PAGES = [
   { name: 'compatibility', url: '/compatibility' },
   { name: 'devlog', url: '/devlog' },
   { name: 'faq', url: '/faq' },
+  { name: 'creators', url: '/creators' },
   { name: 'what-next', url: '/what-next' },
   { name: '404', url: '/404' },
 ].filter((page) => page.name.includes(only));

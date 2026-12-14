@@ -53,6 +53,13 @@ export const FAQ: FaqGroup[] = [
         text: AI_DISCLAIMER,
       },
       {
+        // src/pages/creators.astro, "Using the material"
+        id: 'video',
+        question: 'Can I make a video about rustyAC?',
+        html: `<p>Yes, and you do not need to ask. ${a('/creators', 'For creators')} has the facts, the logo, pictures, clips, and how to record your own.</p>`,
+        text: 'Yes, and you do not need to ask. rustyac.com/creators has the facts, the logo, pictures, clips, and how to record your own.',
+      },
+      {
         // README.md, "Contributing" and the Discord line
         id: 'help',
         question: 'How can I help?',

@@ -1,0 +1,245 @@
+---
+import { Image, getImage } from 'astro:assets';
+import Page from '../layouts/Page.astro';
+import logo from '../assets/logo.png';
+import logoMark from '../assets/logo-mark.png';
+import hero from '../assets/screenshots/hero_burnout.webp';
+import ogBurnout from '../assets/screenshots/og_burnout.webp';
+import chase from '../assets/screenshots/gallery_f2004_spa_chase.webp';
+import trackside from '../assets/screenshots/gallery_f2004_spa_trackside.webp';
+import cockpit from '../assets/screenshots/gallery_f2004_cockpit.webp';
+import gt3 from '../assets/screenshots/gallery_488_gt3_laguna_seca.webp';
+import f40 from '../assets/screenshots/gallery_f40_monza.webp';
+import clouds from '../assets/screenshots/gallery_heavy_clouds.webp';
+import night from '../assets/screenshots/gallery_night_lights.webp';
+import damage from '../assets/screenshots/gallery_crash_damage.webp';
+import { CLIPS, CLIPS_URL } from '../data/creators';
+import { PROOF_ROWS } from '../data/proofs';
+import { LINKS, SITE_URL, TRADEMARK_LINE } from '../lib/site';
+import { formatReleaseDate, formatSize, getLatestRelease } from '../lib/release';
+
+const description =
+  'For videos and articles about rustyAC: the facts, the logo, full-size pictures, ready clips, and how to record your own.';
+
+const TOC = [
+  { id: 'what', label: 'What rustyAC is' },
+  { id: 'right', label: 'What to get right' },
+  { id: 'logo', label: 'The logo' },
+  { id: 'pictures', label: 'Pictures' },
+  { id: 'clips', label: 'Clips' },
+  { id: 'record', label: 'Record your own' },
+  { id: 'use', label: 'Using the material' },
+];
+
+const release = await getLatestRelease();
+const fullRun = PROOF_ROWS.find((row) => row.what === 'v1.0 full run')!;
+
+const LOGOS = await Promise.all(
+  [
+    { name: 'logo', src: logo, alt: 'The rustyAC logo with its name' },
+    { name: 'logo-mark', src: logoMark, alt: 'The rustyAC logo without its name' },
+  ].map(async (item) => ({ ...item, small: await getImage({ src: item.src, width: 640, format: 'png' }) })),
+);
+
+const PICTURES = [
+  { name: 'f2004-burnout', src: hero, caption: 'Ferrari F2004, a burnout at Spa' },
+  { name: 'f2004-burnout-wide', src: ogBurnout, caption: 'The burnout, cropped for a link preview' },
+  { name: 'f2004-spa-chase', src: chase, caption: 'Ferrari F2004 at Spa, chase camera' },
+  { name: 'f2004-spa-trackside', src: trackside, caption: 'Ferrari F2004 at Spa, trackside' },
+  { name: 'f2004-cockpit', src: cockpit, caption: 'Ferrari F2004, cockpit' },
+  { name: '488-gt3-laguna-seca', src: gt3, caption: 'Ferrari 488 GT3s at Laguna Seca' },
+  { name: 'f40-monza', src: f40, caption: 'Ferrari F40 at Monza' },
+  { name: 'heavy-clouds', src: clouds, caption: 'Ferrari F2004 at Spa, heavy clouds' },
+  { name: 'dusk-lights', src: night, caption: 'Dusk, with the lights on' },
+  { name: 'crash-damage', src: damage, caption: 'BMW 1M with crash damage' },
+];
+---
+
+<Page
+  title="For creators"
+  intro="Making a video or an article about rustyAC? The facts, the logo, pictures and clips are here. You do not need to ask first."
+  description={description}
+  toc={TOC}
+>
+  <h2 id="what">What rustyAC is</h2>
+  <p>Three sentences you can quote:</p>
+  <blockquote>
+    rustyAC is a from-scratch rewrite of the racing simulator Assetto Corsa in the Rust programming language. Each part
+    is checked against the original game until the numbers match bit for bit. It is free and open source, and it runs on
+    Windows, on Linux and in a web browser.
+  </blockquote>
+  <p>Five facts:</p>
+  <ul>
+    <li>
+      <strong>Latest release:</strong> <a href={release.url} rel="noopener">{release.tag}</a>,
+      {formatReleaseDate(release.date)}.
+    </li>
+    <li>
+      <strong>Proof:</strong> {fullRun.count} {fullRun.unit} in the full run for v1.0, every one {fullRun.result} to the
+      game. <a href="/how-it-works">How it is checked</a>.
+    </li>
+    <li><strong>Platforms:</strong> Windows 10 or 11, Linux, and Chrome or Edge on a computer. macOS is planned.</li>
+    <li>
+      <strong>Licence:</strong> free software, GPL-3.0-or-later for the game itself.
+      <a href={LINKS.licences} rel="noopener">Every part’s licence</a>.
+    </li>
+    <li><strong>Browser version:</strong> <a href="/play">{new URL('/play', SITE_URL).href.replace('https://', '')}</a>.</li>
+  </ul>
+
+  <h2 id="right">What a video should get right</h2>
+  <ul>
+    <li>It is a rewrite in Rust. It is not the original game’s program, and not a mod for it.</li>
+    <li>The Windows and Linux versions need your own copy of Assetto Corsa. The browser version needs no game files.</li>
+    <li>Custom Shaders Patch (CSP) support is in progress, not done. <a href="/progress">Where it stands</a>.</li>
+    <li>{TRADEMARK_LINE}</li>
+  </ul>
+
+  <h2 id="logo">The logo</h2>
+  <p>PNG files with a clear background. The large ones are the biggest there are.</p>
+  <ul class="grid">
+    {
+      LOGOS.map((item) => (
+        <li>
+          <div class="logo card">
+            <Image src={item.src} alt={item.alt} width={320} densities={[1, 2]} loading="lazy" />
+          </div>
+          <p>
+            <a href={item.src.src} download={`rustyac-${item.name}.png`}>{`${item.src.width} × ${item.src.height}`}</a>
+            {' · '}
+            <a href={item.small.src} download={`rustyac-${item.name}-640.png`}>640 px wide</a>
+          </p>
+        </li>
+      ))
+    }
+  </ul>
+
+  <h2 id="pictures">Pictures</h2>
+  <p>All drawn by rustyAC. Choose one to download it at full size (WebP).</p>
+  <ul class="grid">
+    {
+      PICTURES.map((picture) => (
+        <li>
+          <a href={picture.src.src} download={`rustyac-${picture.name}.webp`}>
+            <Image class="card" src={picture.src} alt="" width={424} densities={[1, 2]} loading="lazy" />
+            {picture.caption}
+          </a>
+          <span class="meta mono">
+            {picture.src.width} × {picture.src.height}
+          </span>
+        </li>
+      ))
+    }
+  </ul>
+
+  <h2 id="clips">Clips</h2>
+  <!-- rustyAC ignored/video/raw/clips.md; docs/media/README.md, "Resume 3" (the exposure in the first second) -->
+  <p>
+    1920 × 1080, 60 frames a second, H.264 with the game’s sound and no HUD. Cut the first two seconds: the picture starts too bright, as the game’s automatic exposure needs a moment to settle.
+  </p>
+  <ul class="clips">
+    {
+      CLIPS.map((clip) => (
+        <li class="card">
+          <h3>{clip.title}</h3>
+          <p>{clip.shows}</p>
+          <p class="meta mono">
+            {clip.seconds} s · {formatSize(clip.bytes)} ·{' '}
+            {clip.live ? (
+              <a href={`${CLIPS_URL}${clip.file}`} download>
+                Download<span class="sr-only"> {clip.title}</span>
+              </a>
+            ) : (
+              'not uploaded yet'
+            )}
+          </p>
+        </li>
+      ))
+    }
+  </ul>
+
+  <h2 id="record">Record your own</h2>
+  <!-- rustyAC docs/media/README.md; tools/media/video.sh; rustyac.exe --help; docs/platform_differences.md ("Offline video") -->
+  <p>
+    rustyAC can draw a drive straight into a video file at a steady 60 frames a second, however fast your PC is. This
+    works <strong>on Windows only</strong> today. You need rustyAC v1.1.9 or later, your own Assetto Corsa, and
+    <a href="https://ffmpeg.org/download.html" rel="noopener">ffmpeg</a> on your PATH. In the folder you unpacked rustyAC
+    into:
+  </p>
+  <pre><code>.\rustyac.exe --car ks_ferrari_f2004 --track spa --no-race-ini --autodrive --camera chase --graphics max --width 1920 --height 1080 --no-hud --at 4 --duration 24 --video my_clip.mp4</code></pre>
+  <ul>
+    <li><code>--no-hud</code> leaves only the picture: no HUD, apps or messages.</li>
+    <li>
+      <code>--at 4</code> starts the file 4 seconds into the drive. Keep this lead-in: the first moments are too bright
+      until the game’s automatic exposure has settled.
+    </li>
+    <li><code>--duration 24</code> ends it 24 seconds into the drive, so this file is 20 seconds long.</li>
+    <li><code>--camera</code> also takes <code>cockpit</code>, <code>bonnet</code> and <code>dash</code>, among others.</li>
+  </ul>
+  <p>
+    That file has no sound. For sound, and to choose the quality, use
+    <a href={`${LINKS.github}/blob/master/tools/media/video.sh`} rel="noopener"><code>tools/media/video.sh</code></a> from
+    a copy of the source code, in Git Bash:
+  </p>
+  <pre><code>RUSTYAC_EXE=/c/rustyAC/rustyac.exe bash tools/media/video.sh my_clip.mp4 --crf 18 -- --car ks_ferrari_f2004 --track spa --no-race-ini --autodrive --camera chase --no-hud --at 4 --duration 24</code></pre>
+  <ul>
+    <li><code>RUSTYAC_EXE</code> is where your <code>rustyac.exe</code> is.</li>
+    <li><code>--crf</code> is the quality: lower is better and makes a bigger file. It goes before the <code>--</code>.</li>
+  </ul>
+
+  <h2 id="use">Using the material</h2>
+  <p>
+    You may use the rustyAC logo, and the pictures and clips on this page, in videos and articles about rustyAC. Credit
+    is welcome: a link to {SITE_URL.replace('https://', '')} is enough. The cars and tracks they show are Assetto Corsa’s
+    content and stay their owners’.
+  </p>
+</Page>
+
+<style>
+  .grid,
+  .clips {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+    gap: 20px 16px;
+    max-width: none;
+    padding: 0;
+    list-style: none;
+  }
+
+  .grid li,
+  .clips li {
+    padding: 0;
+  }
+
+  .grid a:has(img) {
+    display: grid;
+    gap: 8px;
+  }
+
+  .grid img {
+    width: 100%;
+    height: auto;
+  }
+
+  /* the logo is silver and white: it needs a dark ground in the light theme too */
+  .logo {
+    margin-bottom: 8px;
+    background: #14161a;
+  }
+
+  .clips li {
+    display: grid;
+    align-content: start;
+    gap: 8px;
+    padding: 18px 20px;
+  }
+
+  .clips h3 {
+    margin: 0;
+    font-size: 1.125rem;
+  }
+
+  .meta {
+    color: var(--muted);
+    font-size: var(--step--1);
+  }
+</style>

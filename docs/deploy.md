@@ -169,6 +169,22 @@ poster alone.
 A new copy gets a **new file name** (and `VIDEO` in `src/pages/index.astro` changes with it): `/media/`
 is cached for a month, by browsers and by Cloudflare.
 
+## 3c. The creators' clips (task S7)
+
+The clips on `/creators` are in the same folder, under `creators/`, so step 1 of 3b (Coolify's Directory Mount) has
+to be done first. In PowerShell:
+
+```
+cd C:\Users\thesupersupersigma\Desktop\project5\rustyAC\ignored\video\raw
+ssh thesupersupersigma@10.0.0.140 "mkdir -p /storage/rustyac/media/creators"
+scp monza_gt3_start_cockpit_z4.mp4 f2004_spa_cockpit_lap.mp4 f2004_spa_heavy_clouds.mp4 f2004_spa_tv.mp4 spa_gt3_start_tv.mp4 laguna_488_start_tv.mp4 bmw_1m_spa_dusk_chase.mp4 debug_view_vs_ac_renderer_f2004_spa.mp4 thesupersupersigma@10.0.0.140:/storage/rustyac/media/creators/
+ssh thesupersupersigma@10.0.0.140 "chmod 755 /storage/rustyac/media/creators && chmod 644 /storage/rustyac/media/creators/*.mp4"
+```
+
+**Check:** `curl.exe -sI https://rustyac.com/media/creators/f2004_spa_tv.mp4` gives `200` and
+`content-length: 79644576`. Then set `live: true` for the uploaded files in `src/data/creators.ts`, commit, push and
+redeploy: until then the page lists them without a link.
+
 ---
 
 ## 4. Google Search Console
