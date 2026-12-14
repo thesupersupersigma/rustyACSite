@@ -19,14 +19,17 @@ import { LINKS, SITE_URL, TRADEMARK_LINE } from '../lib/site';
 import { formatReleaseDate, formatSize, getLatestRelease } from '../lib/release';
 
 const description =
-  'For videos and articles about rustyAC: the facts, the logo, full-size pictures, ready clips, and how to record your own.';
+  'For videos and articles about rustyAC: the facts, the logo, full-size pictures, and how to record your own.';
+
+// the section and its line in the contents stay away until a clip is on the server
+const clipsLive = CLIPS.some((clip) => clip.live);
 
 const TOC = [
   { id: 'what', label: 'What rustyAC is' },
   { id: 'right', label: 'What to get right' },
   { id: 'logo', label: 'The logo' },
   { id: 'pictures', label: 'Pictures' },
-  { id: 'clips', label: 'Clips' },
+  ...(clipsLive ? [{ id: 'clips', label: 'Clips' }] : []),
   { id: 'record', label: 'Record your own' },
   { id: 'use', label: 'Using the material' },
 ];
@@ -57,7 +60,7 @@ const PICTURES = [
 
 <Page
   title="For creators"
-  intro="Making a video or an article about rustyAC? The facts, the logo, pictures and clips are here. You do not need to ask first."
+  intro="Making a video or an article about rustyAC? The facts, pictures and how to record your own are here, and you do not need to ask first. Only the logo needs asking."
   description={description}
   toc={TOC}
 >
@@ -96,6 +99,7 @@ const PICTURES = [
 
   <h2 id="logo">The logo</h2>
   <p>PNG files with a clear background. The large ones are the biggest there are.</p>
+  <p><strong>Please ask before you use the logo</strong>, on the <a href={LINKS.discord} rel="noopener">Discord</a>.</p>
   <ul class="grid">
     {
       LOGOS.map((item) => (
@@ -131,31 +135,37 @@ const PICTURES = [
     }
   </ul>
 
-  <h2 id="clips">Clips</h2>
-  <!-- rustyAC ignored/video/raw/clips.md; docs/media/README.md, "Resume 3" (the exposure in the first second) -->
-  <p>
-    1920 × 1080, 60 frames a second, H.264 with the game’s sound and no HUD. Cut the first two seconds: the picture starts too bright, as the game’s automatic exposure needs a moment to settle.
-  </p>
-  <ul class="clips">
-    {
-      CLIPS.map((clip) => (
-        <li class="card">
-          <h3>{clip.title}</h3>
-          <p>{clip.shows}</p>
-          <p class="meta mono">
-            {clip.seconds} s · {formatSize(clip.bytes)} ·{' '}
-            {clip.live ? (
-              <a href={`${CLIPS_URL}${clip.file}`} download>
-                Download<span class="sr-only"> {clip.title}</span>
-              </a>
-            ) : (
-              'not uploaded yet'
-            )}
-          </p>
-        </li>
-      ))
-    }
-  </ul>
+  {
+    clipsLive && (
+      <>
+        <h2 id="clips">Clips</h2>
+        <!-- rustyAC ignored/video/raw/clips.md; docs/media/README.md, "Resume 3" (the exposure in the first second) -->
+        <p>
+          1920 × 1080, 60 frames a second, H.264 with the game’s sound and no HUD. Cut the first two seconds: the picture starts too bright, as the game’s automatic exposure needs a moment to settle.
+        </p>
+        <ul class="clips">
+          {
+            CLIPS.map((clip) => (
+              <li class="card">
+                <h3>{clip.title}</h3>
+                <p>{clip.shows}</p>
+                <p class="meta mono">
+                  {clip.seconds} s · {formatSize(clip.bytes)} ·{' '}
+                  {clip.live ? (
+                    <a href={`${CLIPS_URL}${clip.file}`} download>
+                      Download<span class="sr-only"> {clip.title}</span>
+                    </a>
+                  ) : (
+                    'not uploaded yet'
+                  )}
+                </p>
+              </li>
+            ))
+          }
+        </ul>
+      </>
+    )
+  }
 
   <h2 id="record">Record your own</h2>
   <!-- rustyAC docs/media/README.md; tools/media/video.sh; rustyac.exe --help; docs/platform_differences.md ("Offline video") -->
@@ -188,9 +198,9 @@ const PICTURES = [
 
   <h2 id="use">Using the material</h2>
   <p>
-    You may use the rustyAC logo, and the pictures and clips on this page, in videos and articles about rustyAC. Credit
-    is welcome: a link to {SITE_URL.replace('https://', '')} is enough. The cars and tracks they show are Assetto Corsa’s
-    content and stay their owners’.
+    You may use the pictures and clips on this page in videos and articles about rustyAC. Credit is welcome: a link to
+    {SITE_URL.replace('https://', '')} is enough. The cars and tracks they show are Assetto Corsa’s content and stay their
+    owners’.
   </p>
 </Page>
 

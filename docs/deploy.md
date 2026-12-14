@@ -171,6 +171,8 @@ is cached for a month, by browsers and by Cloudflare.
 
 ## 3c. The creators' clips (task S7)
 
+**Not yet:** a later task draws these clips again. Upload the new files, with their new sizes in `src/data/creators.ts`.
+
 The clips on `/creators` are in the same folder, under `creators/`, so step 1 of 3b (Coolify's Directory Mount) has
 to be done first. In PowerShell:
 
@@ -183,7 +185,7 @@ ssh thesupersupersigma@10.0.0.140 "chmod 755 /storage/rustyac/media/creators && 
 
 **Check:** `curl.exe -sI https://rustyac.com/media/creators/f2004_spa_tv.mp4` gives `200` and
 `content-length: 79644576`. Then set `live: true` for the uploaded files in `src/data/creators.ts`, commit, push and
-redeploy: until then the page lists them without a link.
+redeploy: the page hides the section while no clip is live.
 
 ---
 

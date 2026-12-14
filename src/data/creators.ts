@@ -1,5 +1,6 @@
 // The clips on /creators. The files are not in git: Super copies them to tsss-server (docs/deploy.md, "The
-// creators' clips"). Set `live` to true only once the file is on the server: an entry that is not live has no link.
+// creators' clips"). Set `live` to true only once the file is on the server: an entry that is not live has no link,
+// and the page hides the whole section while none is live.
 // Length and size are the files' own, from rustyAC's ignored/video/raw/ (clips.md there says how each was made).
 export const CLIPS_URL = '/media/creators/';
 
