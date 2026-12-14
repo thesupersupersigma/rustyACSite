@@ -60,7 +60,7 @@ const PICTURES = [
 
 <Page
   title="For creators"
-  intro="Making a video or an article about rustyAC? The facts, pictures and how to record your own are here, and you do not need to ask first. Only the logo needs asking."
+  intro="Making a video or an article about rustyAC? The facts, the logo, pictures and how to record your own are here, and you do not need to ask first."
   description={description}
   toc={TOC}
 >
@@ -99,7 +99,10 @@ const PICTURES = [
 
   <h2 id="logo">The logo</h2>
   <p>PNG files with a clear background. The large ones are the biggest there are.</p>
-  <p><strong>Please ask before you use the logo</strong>, on the <a href={LINKS.discord} rel="noopener">Discord</a>.</p>
+  <p>
+    You may show the rustyAC logo, unchanged, in videos and articles about rustyAC. For anything else (merchandise, other
+    projects, edited versions), please ask on the <a href={LINKS.discord} rel="noopener">Discord</a>.
+  </p>
   <ul class="grid">
     {
       LOGOS.map((item) => (
@@ -198,9 +201,9 @@ const PICTURES = [
 
   <h2 id="use">Using the material</h2>
   <p>
-    You may use the pictures and clips on this page in videos and articles about rustyAC. Credit is welcome: a link to
-    {SITE_URL.replace('https://', '')} is enough. The cars and tracks they show are Assetto Corsa’s content and stay their
-    owners’.
+    You may use the pictures and clips on this page, and show the rustyAC logo unchanged, in videos and articles about
+    rustyAC. Credit is welcome: a link to {SITE_URL.replace('https://', '')} is enough. The cars and tracks in the pictures
+    and clips are Assetto Corsa’s content and stay their owners’.
   </p>
 </Page>
 

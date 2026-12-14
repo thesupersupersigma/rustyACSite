@@ -14,7 +14,7 @@ Assetto Corsa is a trademark of its owners. rustyAC is not affiliated with them 
 - [Compatibility](https://rustyac.com/compatibility): which cars and tracks load, which are refused and why
 - [Devlog](https://rustyac.com/devlog): longer write-ups ([RSS](https://rustyac.com/devlog/rss.xml))
 - [FAQ](https://rustyac.com/faq): short answers
-- [For creators](https://rustyac.com/creators): facts and pictures for videos and articles, the logo (ask before using it), and how to record your own
+- [For creators](https://rustyac.com/creators): facts, pictures and the logo for videos and articles about rustyAC (the logo unchanged; ask first for any other use of it), and how to record your own
 
 ## Source and reports
 

@@ -56,8 +56,8 @@ export const FAQ: FaqGroup[] = [
         // src/pages/creators.astro, "Using the material"
         id: 'video',
         question: 'Can I make a video about rustyAC?',
-        html: `<p>Yes, and you do not need to ask. ${a('/creators', 'For creators')} has the facts, pictures and how to record your own. Only the logo needs asking first.</p>`,
-        text: 'Yes, and you do not need to ask. rustyac.com/creators has the facts, pictures and how to record your own. Only the logo needs asking first.',
+        html: `<p>Yes, and you do not need to ask. ${a('/creators', 'For creators')} has the facts, the logo, pictures and how to record your own. The logo may be shown unchanged; for any other use of it, please ask first.</p>`,
+        text: 'Yes, and you do not need to ask. rustyac.com/creators has the facts, the logo, pictures and how to record your own. The logo may be shown unchanged; for any other use of it, please ask first.',
       },
       {
         // README.md, "Contributing" and the Discord line
